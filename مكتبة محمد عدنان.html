@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة محمد عدنان طعاني للنشر العلمي والأبحاث</title>
+    <!-- استيراد خط القاهرة وأميري للطابع الأكاديمي الفاخر -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- مكتبة توليد ملفات PDF للكتب الافتراضية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162447',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        gold: {
+                            300: '#f5d77f',
+                            400: '#e2b857',
+                            500: '#c59b27',
+                            600: '#9e7816',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* تأثير البطاقة الائتمانية المعدنية الواقعية */
+        .virtual-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #090d16 100%);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .virtual-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(226, 184, 87, 0.14), transparent 60%);
+            pointer-events: none;
+        }
+        .card-chip {
+            background: linear-gradient(135deg, #e2b857 0%, #b48a28 50%, #f3d483 100%);
+        }
+
+        /* قسم النظريات الذهبية الفخم */
+        .golden-royal-section {
+            background: radial-gradient(circle at top right, #2c1e07 0%, #140e04 55%, #080603 100%);
+            position: relative;
+        }
+        .golden-card-luxury {
+            background: linear-gradient(145deg, rgba(45, 31, 9, 0.92) 0%, rgba(20, 14, 4, 0.97) 100%);
+            box-shadow: 0 20px 50px -12px rgba(212, 155, 39, 0.25), inset 0 1px 0 rgba(255, 235, 175, 0.25);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .golden-card-luxury:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 60px -12px rgba(226, 184, 87, 0.4), inset 0 1px 0 rgba(255, 240, 190, 0.4);
+        }
+        .golden-btn {
+            background: linear-gradient(135deg, #f5d77f 0%, #d4a32c 50%, #b38316 100%);
+            box-shadow: 0 8px 20px -4px rgba(212, 163, 44, 0.45);
+        }
+        .golden-btn:hover {
+            background: linear-gradient(135deg, #fae29c 0%, #e2b33b 50%, #c5931e 100%);
+        }
+
+        /* حركة التكبير والدوران الفخمة عند شراء النظرية الذهبية */
+        @keyframes royalHonorBookSpin {
+            0% {
+                transform: scale(0.35) rotateY(0deg) rotateZ(-8deg);
+                opacity: 0;
+            }
+            35% {
+                transform: scale(1.22) rotateY(360deg) rotateZ(0deg);
+                opacity: 1;
+            }
+            65% {
+                transform: scale(1.12) rotateY(720deg) rotateZ(0deg);
+                opacity: 1;
+            }
+            85% {
+                transform: scale(0.92) rotateY(720deg) rotateZ(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.75) rotateY(720deg) rotateZ(0deg);
+                opacity: 0.95;
+            }
+        }
+        .royal-book-reveal {
+            animation: royalHonorBookSpin 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-style: preserve-3d;
+        }
+        @keyframes royalShimmerPulse {
+            0%, 100% { box-shadow: 0 0 35px rgba(245, 215, 127, 0.45), inset 0 0 20px rgba(245, 215, 127, 0.25); }
+            50% { box-shadow: 0 0 70px rgba(245, 215, 127, 0.85), inset 0 0 35px rgba(245, 215, 127, 0.45); }
+        }
+        .royal-glow-frame {
+            animation: royalShimmerPulse 1.6s ease-in-out infinite;
+        }
+
+        /* تأثير الكتاب ثلاثي الأبعاد */
+        .book-cover {
+            box-shadow: -8px 10px 20px rgba(0,0,0,0.18), inset 4px 0 8px rgba(255,255,255,0.2), inset -2px 0 5px rgba(0,0,0,0.3);
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+        }
+        .book-card:hover .book-cover {
+            transform: translateY(-6px) rotateY(-4deg);
+            box-shadow: -14px 18px 28px rgba(0,0,0,0.25), inset 4px 0 8px rgba(255,255,255,0.25);
+        }
+        .book-spine {
+            background: linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgba(0,0,0,0.2) 20%, rgba(255,255,255,0.1) 40%, rgba(0,0,0,0.15) 100%);
+        }
+
+        /* ملمس الورق في القارئ */
+        .paper-texture {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#e5e0d8 0.5px, transparent 0.5px);
+            background-size: 16px 16px;
+        }
+
+        /* قالب توليد PDF للكتب الافتراضية عند الشراء */
+        #pdf-export-template {
+            position: fixed;
+            left: -10000px;
+            top: 0;
+            width: 780px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 36px;
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- ===================================================================== -->
+    <!-- شريط الإدارة العلوي لإضافة القصص/النظريات وشحن الرصيد بكلمة السر (moh) -->
+    <!-- ===================================================================== -->
+    <div id="top-story-admin-bar" class="bg-navy-950 text-white border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <!-- واجهة إدخال كلمة السر قبل الفتح -->
+            <div id="story-auth-box" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                    <span class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center border border-gold-500/30 shrink-0">
+                        <i class="fa-solid fa-key"></i>
+                    </span>
+                    <div>
+                        <span class="font-bold text-gold-400">إدارة القصص والرصيد:</span>
+                        <span class="text-slate-300">أدخل كلمة السر لإضافة قصة وملف PDF أو لشحن رصيد مخصص للبطاقة.</span>
+                    </div>
+                </div>
+
+                <form onsubmit="unlockStoryCreator(event)" class="flex items-center gap-2">
+                    <input
+                        type="password"
+                        id="story-secret-input"
+                        placeholder="أدخل كلمة السر..."
+                        autocomplete="off"
+                        class="w-36 sm:w-44 px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                    >
+                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-unlock"></i>
+                        <span>دخول</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- نموذج إضافة القصة/النظرية + شحن رصيد مخصص بكلمة السر -->
+            <div id="story-creator-panel" class="hidden pt-1 pb-2 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-gold-400">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>لوحة الإدارة: شحن الرصيد المخصص وإضافة الإصدارات</span>
+                    </div>
+                    <button type="button" onclick="lockStoryCreator()" class="text-xs text-slate-400 hover:text-red-300 flex items-center gap-1 shrink-0">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>قفل اللوحة</span>
+                    </button>
+                </div>
+
+                <!-- شريط شحن أو خصم الرصيد المخصص بالمبلغ المطلوب -->
+                <form onsubmit="addCustomBalanceAdmin(event)" class="bg-navy-900/90 border border-gold-500/30 rounded-xl p-3.5 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                        <div class="sm:col-span-8">
+                            <label class="block text-[11px] font-bold text-gold-300 mb-1">
+                                <i class="fa-solid fa-coins ml-1"></i> إضافة أو خصم من رصيد البطاقة بالمبلغ الذي تريده
+                            </label>
+                            <input
+                                type="number"
+                                id="admin-custom-amount"
+                                required
+                                min="0.01"
+                                step="any"
+                                placeholder="أدخل المبلغ (مثال: 100000)"
+                                class="w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                            >
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">العملة</label>
+                            <div class="w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-gold-300 font-bold text-xs sm:text-sm">
+                                دولار أمريكي ($)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="submit" class="flex-1 sm:flex-none px-4 py-2 rounded-lg golden-btn text-navy-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>إضافة الرصيد</span>
+                        </button>
+                        <button type="button" onclick="deductCustomBalanceAdmin()" class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-minus-circle"></i>
+                            <span>خصم من الرصيد</span>
+                        </button>
+                        <button type="button" onclick="resetSpiritualPurchaseOnly()" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>حذف شراء نظرية الروحانية</span>
+                        </button>
+                    </div>
+                </form>
+
+                <form onsubmit="addNewStory(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">العنوان</label>
+                        <input
+                            type="text"
+                            id="new-story-title"
+                            required
+                            placeholder="مثال: قصة رحلة النجم الذهبي"
+                            class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                        >
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">القسم</label>
+                        <select
+                            id="new-story-category"
+                            class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                        >
+                            <option value="stories">القصص والأدب ($)</option>
+                            <option value="golden">النظريات الذهبية ($)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">السعر</label>
+                        <input
+                            type="number"
+                            id="new-story-price"
+                            required
+                            min="0"
+                            step="0.01"
+                            placeholder="15.00"
+                            class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                        >
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">الوصف أو الملخص</label>
+                        <input
+                            type="text"
+                            id="new-story-body"
+                            required
+                            placeholder="اكتب نبذة مختصرة..."
+                            class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+                        >
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-bold text-amber-300 mb-1">ملف PDF</label>
+                        <label for="new-story-pdf" class="w-full cursor-pointer px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-dashed border-gold-500/60 text-xs text-slate-200 flex items-center justify-center gap-1.5 truncate">
+                            <i class="fa-solid fa-file-pdf text-red-400 shrink-0"></i>
+                            <span id="selected-pdf-label" class="truncate">اختر ملف PDF</span>
+                        </label>
+                        <input
+                            type="file"
+                            id="new-story-pdf"
+                            accept="application/pdf,.pdf"
+                            required
+                            onchange="handlePdfFileChange(event)"
+                            class="hidden"
+                        >
+                    </div>
+
+                    <div class="md:col-span-1">
+                        <button type="submit" id="add-story-submit-btn" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>نشر</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي المؤسسي -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الهوية والشعار -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-md border border-gold-500/30">
+                        <i class="fa-solid fa-atom text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-extrabold text-navy-900 tracking-tight">مكتبة العالم محمد عدنان طعاني</h1>
+                            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+                                دار النشر العلمية
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">الأرشيف الرسمي للنظريات الذهبية والفرضيات العلمية</p>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#golden-theories" class="text-amber-700 hover:text-amber-900 font-extrabold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-crown text-gold-500"></i>
+                        <span>النظريات الذهبية</span>
+                    </a>
+                    <a href="#catalog" class="hover:text-navy-900 transition-colors">بقية الإصدارات</a>
+                    <a href="#author" class="hover:text-navy-900 transition-colors">عن الباحث</a>
+                    <a href="#credentials" class="hover:text-navy-900 transition-colors">الأوسمة</a>
+                    <button onclick="openLibraryDrawer()" class="hover:text-navy-900 transition-colors flex items-center gap-1.5">
+                        <span>مكتبتي</span>
+                        <span id="owned-badge" class="bg-navy-900 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </nav>
+
+                <!-- البطاقة المصرفية والمحفظة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openWalletModal()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 border border-slate-300 px-3 sm:px-3.5 py-2 rounded-xl transition-all group">
+                        <div class="w-7 h-7 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-brands fa-cc-visa text-base"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] text-slate-500 font-semibold leading-none">البطاقة البحثية</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-navy-900 font-mono mt-0.5" id="header-balance">$250.00</div>
+                        </div>
+                    </button>
+
+                    <!-- زر المكتبة للجوال -->
+                    <button onclick="openLibraryDrawer()" class="lg:hidden relative p-2.5 rounded-xl bg-navy-900 text-white hover:bg-navy-800 transition-colors" aria-label="مكتبتي">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span id="mobile-owned-badge" class="absolute -top-1.5 -right-1.5 bg-gold-500 text-navy-950 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الافتتاحي (Hero) -->
+    <section class="relative bg-navy-900 text-white overflow-hidden border-b border-slate-800">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#e2b857 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-24 -top-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- النص التعريفي -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-gold-400 text-xs font-semibold">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>إصدارات علمية رقمية موثقة • طبعة 2026</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight font-serif text-white">
+                        استكشف آفاق الفيزياء والقوى الروحانية في مؤلفات <span class="text-gold-400">العالم محمد عدنان</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        منصة أكاديمية متكاملة تضم قسم <strong class="text-gold-400">النظريات الذهبية</strong> والسلسلة الكاملة للفرضيات العلمية والمخطوطات. استخدم بطاقتك البحثية لاقتناء أي إصدار وتنزيل ملف PDF الأصلي فوراً.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#golden-theories" class="px-6 py-3.5 rounded-xl golden-btn text-navy-950 font-extrabold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>دخول قسم النظريات الذهبية</span>
+                        </a>
+                        <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-gold-400"></i>
+                            <span id="hero-catalog-count">تصفح جميع الإصدارات (7 إصدارات)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة الفيزا الافتراضية المميزة في الواجهة -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-md">
+                        <div class="virtual-card rounded-2xl p-6 sm:p-7 text-white border border-gold-500/30 select-none">
+                            <div class="flex justify-between items-start mb-8">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold block">Academic Research Grant</span>
+                                    <span class="text-sm font-bold text-slate-200">بطاقة المنحة البحثية المعتمدة</span>
+                                </div>
+                                <i class="fa-brands fa-cc-visa text-3xl text-white/90"></i>
+                            </div>
+
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-11 h-8 rounded-md card-chip opacity-90 flex items-center justify-center border border-amber-700/40">
+                                    <div class="w-full h-[1px] bg-amber-900/30"></div>
+                                </div>
+                                <i class="fa-solid fa-wifi rotate-90 text-slate-400 text-lg"></i>
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="text-[10px] text-slate-400 mb-1">رقم البطاقة الافتراضية</div>
+                                <div class="font-mono text-lg sm:text-xl tracking-widest text-white font-semibold" dir="ltr" id="hero-card-number">
+                                    4532 •••• •••• 8841
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-end pt-2 border-t border-white/10">
+                                <div>
+                                    <div class="text-[10px] text-slate-400">حامل البطاقة</div>
+                                    <div class="text-xs sm:text-sm font-bold tracking-wide text-slate-100">باحث زائر • قارئ معتمد</div>
+                                </div>
+                                <div class="text-left">
+                                    <div class="text-[10px] text-slate-400">الرصيد المتاح</div>
+                                    <div class="font-mono text-sm sm:text-base font-bold text-gold-400" id="hero-card-balance">$250.00</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between px-2 text-xs text-slate-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-400"></i> مفعّلة تلقائياً للشراء الفوري وتنزيل PDF</span>
+                            <button onclick="openWalletModal()" class="text-gold-400 hover:underline font-semibold">إظهار البيانات الكاملة &larr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الإحصاءات والموثوقية -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-x-reverse divide-slate-100">
+                <div>
+                    <div id="stat-books-count" class="text-2xl font-extrabold text-navy-900">7</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-1">مؤلفات ونظريات علمية</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-amber-600">قسم ملكي</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-1">النظريات الذهبية الحصرية</div>
+                </div>
+                <div>
+                    <div id="stat-pages-count" class="text-2xl font-extrabold text-navy-900">52</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-1">صفحة معرفية موثقة</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-gold-600">2026</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-1">الإصدار الرقمي المعتمد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- قسم النظريات الذهبية الفخم المستقل (Golden Theories Royal Pavilion) -->
+    <!-- ===================================================================== -->
+    <section id="golden-theories" class="golden-royal-section py-16 sm:py-20 border-b-4 border-gold-500/60 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#f5d77f 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- ترويسة القسم الذهبي -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-gold-400/40 text-gold-300 text-xs font-extrabold tracking-wide shadow-lg">
+                    <i class="fa-solid fa-crown text-gold-400"></i>
+                    <span>الجناح الملكي الحصري • أندر الأطروحات العلمية</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-gold-400 to-amber-200">
+                    قسم النظريات الذهبية
+                </h2>
+                <p class="text-amber-100/80 text-sm sm:text-base leading-relaxed">
+                    مجموعة النخبة من النظريات العلمية المتقدمة للعالم <strong class="text-gold-300">محمد عدنان</strong>، مخصصة للباحثين عن أسرار الطاقة الكامنة والقوى الخارقة للإنسان.
+                </p>
+            </div>
+
+            <!-- شبكة عرض النظريات الذهبية -->
+            <div id="golden-books-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- يتم توليد بطاقات النظريات الذهبية برمجياً هنا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم كتالوج الكتب والفرضيات والقصص -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600 block mb-1">المستودع الرقمي للمؤلفات</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">بقية الكتب والفرضيات والقصص المنشورة</h2>
+                <p class="text-slate-600 text-sm mt-2 max-w-2xl">
+                    اختر أي كتاب أو قصة للاطلاع على ملخصها، أو قم باقتنائها مباشرة باستخدام بطاقتك البحثية لتنزيل ملف PDF الأصلي فوراً.
+                </p>
+            </div>
+
+            <!-- أزرار التصفية حسب التخصص -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterBooks('all')" data-filter="all" id="filter-btn-all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition-all">
+                    بقية الإصدارات (6)
+                </button>
+                <button onclick="filterBooks('stories')" data-filter="stories" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    القصص
+                </button>
+                <button onclick="filterBooks('physics')" data-filter="physics" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    الفيزياء والذرة
+                </button>
+                <button onclick="filterBooks('biology')" data-filter="biology" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    علم الأحياء والطاقة
+                </button>
+                <button onclick="filterBooks('earth')" data-filter="earth" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    علوم الأرض والمادة
+                </button>
+                <button onclick="filterBooks('islamic')" data-filter="islamic" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    الحديث النبوي
+                </button>
+            </div>
+        </div>
+
+        <!-- شبكة عرض الكتب والقصص -->
+        <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- يتم توليد البطاقات برمجياً عبر JavaScript -->
+        </div>
+    </main>
+
+    <!-- قسم نبذة عن الباحث -->
+    <section id="author" class="bg-white border-y border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 rounded-3xl p-8 sm:p-12 border border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-4 flex flex-col items-center text-center">
+                    <div class="w-32 h-32 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-5xl font-serif font-bold shadow-xl border-2 border-gold-500/40 mb-4">
+                        م.ع
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900">العالم محمد عدنان طعاني</h3>
+                    <p class="text-xs font-semibold text-gold-600 mt-1">باحث ومؤلف فرضيات علمية استكشافية</p>
+                    <div class="flex items-center gap-2 mt-4 text-xs text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                        <i class="fa-solid fa-award text-gold-500"></i>
+                        <span>حاصل على وسام المجرّة للفيزياء</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 text-xs font-bold">
+                        الرؤية والمنهجية العلمية
+                    </div>
+                    <h4 class="text-2xl font-bold text-navy-900 font-serif">
+                        "العلم يبدأ بسؤال، ويتقدم بالدليل والتجربة الدقيقة."
+                    </h4>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        تنطلق مؤلفات العالم محمد عدنان طعاني من التأمل العميق في الظواهر الطبيعية والفيزيائية والحيوية اليومية، وصياغة تساؤلات جريئة حول البنية الخفية للمادة والطاقة — بدءاً من <strong class="text-amber-700">«نظرية القوة الروحانية والتيرونات»</strong> في قسم النظريات الذهبية، وأعماق الذرة في <strong class="text-navy-900">«نظرية الدَّوَة»</strong>، مروراً بمحركات الطاقة داخل الخلايا العضلية في <strong class="text-navy-900">«نظرية جيروم وطاقة BTR»</strong>.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        تتميز جميع الإصدارات بالأمانة العلمية والوضوح المنهجي، حيث تفصل بدقة بين الحقائق المثبتة تجريبياً وبين التصورات الافتراضية المقترحة، مع وضع خطوات عملية قابلة للاختبار والقياس للباحثين والمختصين.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأوسمة والاعتمادات الأكاديمية -->
+    <section id="credentials" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-600 block mb-1">التوثيق والتكريم</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">الأوسمة والاعتمادات الأكاديمية</h2>
+            <p class="text-slate-600 text-sm mt-2">
+                الوثائق الرسمية الصادرة عن مجلس المجرّة لاعتماد الأكاديميات وأكاديمية المجرّة للعلوم تقديراً للإسهامات البحثية.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- وثيقة 1: وسام المجرة للفيزياء -->
+            <div class="bg-[#fbf8f1] rounded-2xl p-6 sm:p-8 border-4 border-double border-gold-500/60 shadow-lg relative overflow-hidden">
+                <div class="border border-navy-900/20 p-6 rounded-xl text-center space-y-4 bg-white/60">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-gold-500/15 text-gold-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <div class="text-sm font-bold text-navy-900">أكاديمية المجرّة للعلوم</div>
+                    <h3 class="text-2xl font-extrabold text-gold-600 font-serif">وسام المجرّة للفيزياء</h3>
+                    <p class="text-xs text-slate-600">يُمنح هذا الوسام إلى</p>
+                    <div class="text-2xl font-extrabold text-navy-900 py-1 border-b border-gold-500/40 inline-block px-6">
+                        العالِم محمد عدنان
+                    </div>
+                    <div class="pt-1">
+                        <p class="text-base font-bold text-navy-900">تقديراً لـ «نظرية الدوة»</p>
+                        <p class="text-xs text-slate-600 mt-1">وإسهامه المتميّز في أبحاث الأكاديمية</p>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center text-xs text-gold-600 font-bold border-t border-slate-200/80">
+                        <span>سجل التوثيق: #GAL-PHY-2026</span>
+                        <span>عميد الأكاديمية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- وثيقة 2: وثيقة اعتماد أكاديمية -->
+            <div class="bg-[#fbf8f1] rounded-2xl p-6 sm:p-8 border-4 border-double border-navy-900/40 shadow-lg relative overflow-hidden">
+                <div class="border border-gold-500/40 p-6 rounded-xl text-center space-y-4 bg-white/60">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-navy-900/10 text-navy-900 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="text-sm font-bold text-navy-900">مجلس المجرّة لاعتماد الأكاديميات</div>
+                    <h3 class="text-2xl font-extrabold text-gold-600 font-serif">وثيقة اعتماد أكاديمية</h3>
+                    <p class="text-xs text-slate-600">يشهد المجلس باعتماد</p>
+                    <div class="text-2xl font-extrabold text-navy-900 py-1 border-b border-navy-900/20 inline-block px-6">
+                        أكاديمية المجرّة للعلوم
+                    </div>
+                    <div class="pt-1">
+                        <p class="text-base font-bold text-navy-900">لمنح أوسمة الفيزياء</p>
+                        <p class="text-xs text-slate-600 mt-1">اعتماد رسمي للبحث العلمي والفرضيات النظرية</p>
+                    </div>
+                    <div class="pt-4 flex justify-between items-center text-xs text-gold-600 font-bold border-t border-slate-200/80">
+                        <span>رقم الاعتماد: #ACC-9042</span>
+                        <span>رئيس المجلس</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-navy-800 text-gold-400 flex items-center justify-center border border-gold-500/30">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <div>
+                    <div class="text-white font-bold text-sm">مؤسسة العالم محمد عدنان طعاني للنشر العلمي</div>
+                    <div class="text-xs text-slate-500">جميع الحقوق الفكرية والعلمية محفوظة للمؤلف © 2026</div>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 text-center md:text-left">
+                ملاحظة منهجية: الفرضيات المنشورة تمثل تصورات علمية استكشافية قابلة للاختبار والقياس المخبري.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- النوافذ المنبثقة (Modals) -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. نافذة المحفظة والبطاقة الائتمانية الافتراضية -->
+    <div id="wallet-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-navy-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-cc-visa text-gold-400 text-xl"></i>
+                    <h3 class="font-bold text-base">البطاقة البحثية الائتمانية</h3>
+                </div>
+                <button onclick="closeWalletModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <div class="virtual-card rounded-2xl p-6 text-white border border-gold-500/40">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-400 block">M.A.T Scientific Press</span>
+                            <span class="text-xs font-bold text-slate-200">بطاقة دعم الباحثين والقراء</span>
+                        </div>
+                        <i class="fa-brands fa-cc-visa text-3xl text-white"></i>
+                    </div>
+                    <div class="mb-5">
+                        <div class="text-[10px] text-slate-400 mb-1">رقم البطاقة (انقر للنسخ)</div>
+                        <div class="flex items-center justify-between bg-white/5 px-3 py-2 rounded-lg border border-white/10">
+                            <span class="font-mono text-base sm:text-lg tracking-wider font-bold" dir="ltr" id="modal-card-num">4532 7109 3421 8841</span>
+                            <button onclick="copyCardDetails()" class="text-xs text-gold-400 hover:text-gold-300 font-semibold flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>نسخ</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-xs pt-2 border-t border-white/10">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">تاريخ الانتهاء</span>
+                            <span class="font-mono font-bold" dir="ltr">09/29</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">رمز الأمان CVV</span>
+                            <span class="font-mono font-bold" dir="ltr">742</span>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[10px] text-slate-400 block">الرصيد الحالي</span>
+                            <span class="font-mono font-bold text-gold-400 text-sm" id="modal-wallet-balance">$250.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2.5">
+                        <h4 class="text-xs font-bold text-slate-700">سجل العمليات المصرفية</h4>
+                        <span class="text-[11px] font-semibold text-slate-500">الشحن متاح فقط عبر لوحة الإدارة بكلمة السر</span>
+                    </div>
+                    <div id="transactions-list" class="max-h-40 overflow-y-auto space-y-2 border border-slate-200 rounded-xl p-3 bg-slate-50 text-xs">
+                        <!-- يتم تعبئتها برمجياً -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة إتمام الدفع الواقعية (Checkout Modal) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-emerald-600 text-sm"></i>
+                    <h3 class="font-bold text-navy-900 text-sm">بوابة الدفع الإلكتروني الآمنة</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="processPayment(event)" class="p-6 space-y-4">
+                <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div id="checkout-book-icon" class="w-12 h-14 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] text-slate-500 font-semibold">إصدار رقمي معتمد + ملف PDF</div>
+                        <h4 id="checkout-book-title" class="text-sm font-bold text-navy-900 truncate">عنوان الكتاب</h4>
+                        <div class="text-xs text-slate-500 mt-0.5" id="checkout-book-pages">7 صفحات • وصول دائم</div>
+                    </div>
+                    <div class="text-left shrink-0">
+                        <div class="text-sm sm:text-base font-extrabold text-navy-900 font-mono" id="checkout-book-price">$25.00</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-amber-50 border border-amber-200/80 px-3.5 py-2.5 rounded-xl">
+                    <div class="text-xs text-amber-900">
+                        <span class="font-bold block">بطاقتك البحثية جاهزة</span>
+                        <span class="text-[11px] text-amber-800">الرصيد المتاح: <strong class="font-mono" id="checkout-available-bal">$250.00</strong></span>
+                    </div>
+                    <button type="button" onclick="autofillCard()" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition-colors shadow-sm">
+                        تعبئة بيانات البطاقة
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">الاسم المدون على البطاقة</label>
+                        <input type="text" id="input-card-name" required placeholder="مثال: باحث معتمد" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم البطاقة (Visa)</label>
+                        <div class="relative">
+                            <input type="text" id="input-card-number" required maxlength="19" dir="ltr" placeholder="4532 7109 3421 8841" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:border-navy-900 focus:ring-1 focus:ring-navy-900">
+                            <i class="fa-brands fa-cc-visa text-navy-900 text-xl absolute right-3 top-2.5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الانتهاء</label>
+                            <input type="text" id="input-card-expiry" required maxlength="5" dir="ltr" placeholder="MM/YY" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm text-center focus:outline-none focus:border-navy-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رمز الأمان (CVV)</label>
+                            <input type="text" id="input-card-cvv" required maxlength="3" dir="ltr" placeholder="742" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm text-center focus:outline-none focus:border-navy-900">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="checkout-error" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-lg"></div>
+
+                <button type="submit" id="pay-submit-btn" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-check"></i>
+                    <span>تأكيد الشراء وتنزيل PDF</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. نافذة قارئ الكتب والقصص التفاعلي (Interactive Book Reader Modal) -->
+    <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex flex-col">
+        <div class="bg-navy-900 text-white px-4 sm:px-6 py-3.5 border-b border-slate-800 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="closeReaderModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors" title="إغلاق القارئ">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div class="truncate">
+                    <h3 id="reader-book-title" class="text-sm sm:text-base font-bold text-white truncate">عنوان الكتاب</h3>
+                    <p id="reader-book-subtitle" class="text-[11px] text-gold-400 truncate">إعداد العالم محمد عدنان طعاني</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="downloadActiveBookPdf()" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>تحميل PDF</span>
+                </button>
+                <div class="bg-navy-950 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-mono">
+                    صفحة <span id="reader-current-page" class="text-gold-400 font-bold">1</span> من <span id="reader-total-pages">7</span>
+                </div>
+                <button onclick="closeReaderModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-bold transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>إغلاق</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center items-start">
+            <div class="paper-texture text-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-stone-300 p-6 sm:p-12 min-h-[65vh] flex flex-col justify-between relative">
+                <div class="flex justify-between items-center pb-4 mb-6 border-b border-stone-300/80 text-xs text-stone-500 font-semibold">
+                    <span id="reader-header-series">مؤلفات العالم محمد عدنان طعاني</span>
+                    <span id="reader-header-tag" class="px-2.5 py-0.5 rounded bg-stone-200/70 text-stone-700">وثيقة بحثية</span>
+                </div>
+
+                <div id="reader-page-content" class="flex-1 space-y-6">
+                    <!-- يتم حقن محتوى الصفحة هنا -->
+                </div>
+
+                <div class="pt-6 mt-8 border-t border-stone-300/80 flex justify-between items-center text-xs text-stone-500">
+                    <span>دار النشر العلمية • نسخة رقمية مرخصة</span>
+                    <span class="font-mono font-bold text-stone-700" id="reader-footer-page-num">- 1 -</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-navy-900 border-t border-slate-800 px-4 py-3.5 shrink-0">
+            <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+                <button id="prev-page-btn" onclick="changePage(-1)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>الصفحة السابقة</span>
+                </button>
+
+                <div class="flex-1 max-w-xs hidden sm:block">
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="reader-progress-bar" class="bg-gold-400 h-full transition-all duration-300" style="width: 14%"></div>
+                    </div>
+                </div>
+
+                <button id="next-page-btn" onclick="changePage(1)" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 disabled:opacity-40 disabled:pointer-events-none text-navy-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors">
+                    <span>الصفحة التالية</span>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. القائمة الجانبية للمكتبة المقتناة (Owned Library Drawer) -->
+    <div id="library-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between">
+            <div class="p-6 bg-navy-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-bookmark text-gold-400"></i>
+                    <h3 class="font-bold text-base">مكتبتي العلمية المقتناة</h3>
+                </div>
+                <button onclick="closeLibraryDrawer()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="owned-books-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- قائمة الكتب المشتراة -->
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 text-center">
+                <button onclick="closeLibraryDrawer()" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition-colors">
+                    متابعة تصفح الإصدارات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف من المكتبة المقتناة (لتجنب الحذف بالخطأ) -->
+    <div id="confirm-delete-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="text-base font-extrabold text-navy-900">هل أنت متأكد؟</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    هل تريد بالتأكيد حذف <strong id="confirm-delete-title" class="text-navy-900">هذا الإصدار</strong> من مكتبتك المقتناة؟
+                </p>
+            </div>
+            <div class="flex items-center gap-2.5 pt-2">
+                <button type="button" onclick="confirmRemoveFromOwned()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors">
+                    نعم، احذف
+                </button>
+                <button type="button" onclick="closeConfirmDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- قالب مخفي لتوليد ملف PDF للكتب الافتراضية -->
+    <div id="pdf-export-template"></div>
+
+    <!-- ===================================================================== -->
+    <!-- شاشة الاحتفال الملكي الفخمة عند اقتناء النظرية الذهبية -->
+    <!-- ===================================================================== -->
+    <div id="royal-honor-overlay" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-30" style="background-image: radial-gradient(#f5d77f 1.5px, transparent 1.5px); background-size: 28px 28px;"></div>
+        <div class="max-w-lg w-full text-center relative z-10 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-gold-400 text-gold-300 text-xs sm:text-sm font-extrabold shadow-lg">
+                <i class="fa-solid fa-crown text-gold-400"></i>
+                <span>تهانينا! لقد كسبت شرف اقتناء النظرية الذهبية</span>
+            </div>
+
+            <!-- الكتاب الذهبي الذي يكبر ويدور ثم يصغر ويفتح -->
+            <div class="flex justify-center py-4" style="perspective: 1200px;">
+                <div id="royal-animated-book" class="royal-book-reveal royal-glow-frame w-52 h-72 rounded-r-2xl rounded-l-md bg-gradient-to-br from-[#4a3409] via-[#1f1504] to-black border-2 border-gold-300 p-5 flex flex-col justify-between text-white select-none">
+                    <div class="flex justify-between items-center text-[11px] text-gold-300 font-bold">
+                        <span>ROYAL HONOR</span>
+                        <i class="fa-solid fa-crown text-gold-400 text-base"></i>
+                    </div>
+                    <div class="my-auto text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-amber-400/20 border border-gold-400/60 flex items-center justify-center text-gold-300 text-xl">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <h3 id="royal-anim-book-title" class="font-serif font-black text-lg leading-snug text-amber-200">
+                            نظرية القوة الروحانية والتيرونات
+                        </h3>
+                        <div class="w-12 h-[2px] bg-gold-400 mx-auto"></div>
+                    </div>
+                    <div class="text-[11px] text-gold-300 font-bold border-t border-gold-500/40 pt-2">
+                        العالم محمد عدنان
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h4 class="text-xl sm:text-2xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-gold-400 to-amber-200">
+                    شرف المعرفة والقوة الروحانية
+                </h4>
+                <p class="text-xs sm:text-sm text-amber-100/85">
+                    جاري فتح المخطوطة الذهبية الكاملة للقراءة المباشرة الآن...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-500/40 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- البيانات والمنطق البرمجي (JavaScript) -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORY_ADMIN_PASS = 'moh';
+        const IDB_NAME = 'mat_story_pdfs_db';
+        const IDB_STORE = 'pdf_files';
+
+        // دالة تنسيق السعر بالدولار ($)
+        function formatBookPrice(book) {
+            return `$${Number(book.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        // قاعدة بيانات الكتب والنظريات الذهبية والفرضيات للعالم محمد عدنان طعاني
+        const defaultBooksCatalog = [
+            {
+                id: 'spiritual-tironat-golden',
+                pdfFileName: 'nazariyat_al_quwa_al_ruhaniya_wal_tironat.pdf',
+                title: 'نظرية القوة الروحانية والتيرونات',
+                subtitle: 'نظرية علمية متقدمة لتحرير طاقات الإنسان وتحقيق قدرات خارقة للطبيعة',
+                author: 'العالم محمد عدنان',
+                category: 'golden',
+                isGolden: true,
+                currency: 'USD',
+                categoryLabel: 'النظريات الذهبية',
+                price: 100000,
+                pagesCount: 12,
+                year: '2026',
+                badge: 'النظرية الذهبية الأولى • 12 صفحة',
+                coverGradient: 'from-amber-900 via-yellow-800 to-stone-950',
+                accentColor: 'text-gold-300',
+                icon: 'fa-crown',
+                summary: 'نظرية علمية متقدمة تفترض أن جسم الإنسان مصدر لطاقة هائلة تجمع بين الطاقة الكهروميكانيكية والقوة الروحانية عبر جسيمات دقيقة تُسمى «التيرونات»، مع برنامج تدريبي متكامل لمدة 1120 يوماً وأربعة تمارين يومية كبرى لتحرير القدرات الكامنة.',
+                pages: [
+                    {
+                        title: 'غلاف النظرية الذهبية: نظرية القوة الروحانية والتيرونات',
+                        visual: `<div class="my-4 p-7 rounded-2xl bg-gradient-to-br from-[#231907] via-[#130e04] to-black text-center text-white border-2 border-amber-400/60 shadow-xl">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-3 border border-amber-400/30">
+                                        <i class="fa-solid fa-crown"></i>
+                                        <span>إصدار قسم النظريات الذهبية</span>
+                                    </div>
+                                    <h4 class="text-2xl sm:text-3xl font-extrabold font-serif text-amber-300">نظرية القوة الروحانية والتيرونات</h4>
+                                    <p class="text-sm text-amber-100/90 mt-2">للعالم محمد عدنان</p>
+                                    <p class="text-xs text-stone-300 mt-1">نظرية علمية متقدمة لتحرير طاقات الإنسان وتحقيق قدرات خارقة للطبيعة</p>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base"><strong>وثيقة نظرية ذهبية معتمدة:</strong> يتناول هذا الإصدار المكون من اثنتي عشرة صفحة الأسس النظرية والعملية وخطوات التدريب الأربعة لتحرير الطاقة الكامنة في جسم الإنسان وربط الطاقة الكهروميكانيكية بالقوة الروحانية وجسيمات التيرونات.</p>`
+                    },
+                    {
+                        title: '1. مقدمة النظرية',
+                        content: `<p class="leading-relaxed text-base">تفترض <strong>نظرية القوة الروحانية والتيرونات</strong> أن جسم الإنسان ليس مجرد كتلة مادية، بل هو مصدر لطاقة هائلة تجمع بين <strong>الطاقة الكهروميكانيكية</strong> و<strong>القوة الروحانية</strong>، مع وجود عنصر مفترض يُسمى <strong>«التيرونات»</strong> يساعد في إنتاج هذه الطاقة وتوجيهها.</p>
+                                  <div class="p-4 rounded-xl bg-amber-50 border-r-4 border-amber-500 text-sm text-amber-950">
+                                      <strong>ملاحظة منهجية:</strong> هذه النظرية تمثل فرضية علمية تحتاج إلى المزيد من الأبحاث والتجارب لإثباتها بشكل كامل.
+                                  </div>`
+                    },
+                    {
+                        title: '2. مفهوم التيرونات وخصائصها',
+                        content: `<p class="leading-relaxed"><strong>التيرونات</strong> هي جسيمات طاقوية دقيقة جداً، توجد داخل الجسم، وتعمل على نقل الطاقة وتوجيه التيارات الروحية، وهي بمثابة <strong>المحرك الأساسي للقوة الروحانية</strong>.</p>
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-center">
+                                      <div class="p-4 rounded-xl bg-amber-50 border border-amber-300">
+                                          <div class="text-xs text-amber-700 font-bold">الحجم</div>
+                                          <div class="text-base font-extrabold text-navy-900 mt-1">صغيرة جداً</div>
+                                      </div>
+                                      <div class="p-4 rounded-xl bg-amber-50 border border-amber-300">
+                                          <div class="text-xs text-amber-700 font-bold">القدرة</div>
+                                          <div class="text-base font-extrabold text-navy-900 mt-1">قوية للغاية</div>
+                                      </div>
+                                      <div class="p-4 rounded-xl bg-amber-50 border border-amber-300">
+                                          <div class="text-xs text-amber-700 font-bold">التأثير</div>
+                                          <div class="text-base font-extrabold text-navy-900 mt-1">قادرة على التأثير في المادة والطاقة</div>
+                                      </div>
+                                  </div>`
+                    },
+                    {
+                        title: '3. الطاقة الكهروميكانيكية في الجسم البشري',
+                        content: `<p class="leading-relaxed">الجسم البشري يمتلك <strong>طاقة كهروميكانيكية</strong> متمثلة في تفاعل الكهرباء مع الحركة الميكانيكية في العضلات والخلايا العصبية، ويمكن تطويرها من خلال التدريب المنتظم.</p>
+                                  <div class="p-4 rounded-xl bg-stone-100 border border-stone-200 space-y-2 text-sm">
+                                      <div class="font-bold text-navy-900">أهمية هذه الطاقة:</div>
+                                      <div class="flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-600"></i> <span>توليد القوة والحركة</span></div>
+                                      <div class="flex items-center gap-2"><i class="fa-solid fa-sparkles text-amber-600"></i> <span>دعم القدرات الروحية</span></div>
+                                  </div>`
+                    },
+                    {
+                        title: '4. برنامج التدريب (1120 يوماً)',
+                        content: `<p class="leading-relaxed">لتحقيق أقصى استفادة من النظرية، يجب على الإنسان الالتزام ببرنامج تدريب خاص لمدة <strong>1120 يوماً</strong>، أي ما يعادل حوالي <strong>3.1 سنة</strong>، موزعة على أربع مراحل متدرجة:</p>
+                                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 text-sm">
+                                      <div class="p-3.5 rounded-xl bg-white border-2 border-amber-300">
+                                          <div class="text-xs font-bold text-amber-700">المرحلة الأولى (يوم 00 - 280)</div>
+                                          <div class="font-extrabold text-navy-900 text-base mt-1">تهيئة الجسم</div>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border-2 border-amber-300">
+                                          <div class="text-xs font-bold text-amber-700">المرحلة الثانية (يوم 281 - 560)</div>
+                                          <div class="font-extrabold text-navy-900 text-base mt-1">تنشيط التيرونات</div>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border-2 border-amber-300">
+                                          <div class="text-xs font-bold text-amber-700">المرحلة الثالثة (يوم 561 - 840)</div>
+                                          <div class="font-extrabold text-navy-900 text-base mt-1">زيادة القوة</div>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-amber-100 border-2 border-amber-500">
+                                          <div class="text-xs font-bold text-amber-900">المرحلة الرابعة (يوم 841 - 1120)</div>
+                                          <div class="font-extrabold text-navy-900 text-base mt-1">إطلاق الطاقة</div>
+                                      </div>
+                                  </div>`
+                    },
+                    {
+                        title: 'خطوات الحصول على القوة — الخطوة الأولى: تمرين الضغط (1000 ضغط يومياً)',
+                        visual: `<div class="my-3 p-5 rounded-2xl bg-gradient-to-r from-amber-950 to-stone-900 text-white border border-amber-400/50 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] text-amber-300 font-bold block">التمرين الأول من أصل 4 تمارين</span>
+                                        <h4 class="text-xl font-extrabold text-white mt-0.5">1,000 ضغط كل يوم</h4>
+                                        <span class="text-xs text-amber-200">المدة الزمنية: 1120 يوماً متواصلاً</span>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 flex items-center justify-center text-2xl font-black">1</div>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base">لفتح مسارات الطاقة الكهروميكانيكية في الجزء العلوي من الجسم وتنشيط تدفق <strong>التيرونات</strong> نحو الذراعين والصدر، يلتزم المتدرب بأداء <strong>1000 تمرين ضغط كل يوم</strong> طوال مدة البرنامج البالغة <strong>1120 يوماً</strong>.</p>
+                                  <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-1.5">
+                                      <div class="font-bold text-amber-950">أثر هذا التمرين في النظرية الروحانية:</div>
+                                      <p class="text-stone-700">توليد شحنة كهروميكانيكية عالية في الألياف العضلية للذراعين والكتفين، مما يهيئ الجسم لتوجيه القوة الروحانية وتركيزها عند الدفع أو التأثير عن بُعد.</p>
+                                  </div>`
+                    },
+                    {
+                        title: 'خطوات الحصول على القوة — الخطوة الثانية: تمرين البطن (1000 بطن يومياً)',
+                        visual: `<div class="my-3 p-5 rounded-2xl bg-gradient-to-r from-amber-950 to-stone-900 text-white border border-amber-400/50 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] text-amber-300 font-bold block">التمرين الثاني من أصل 4 تمارين</span>
+                                        <h4 class="text-xl font-extrabold text-white mt-0.5">1,000 تمرين بطن كل يوم</h4>
+                                        <span class="text-xs text-amber-200">المدة الزمنية: 1120 يوماً متواصلاً</span>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 flex items-center justify-center text-2xl font-black">2</div>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base">يُعد مركز الجذع والبطن نقطة التجمع الرئيسية للطاقة الحيوية في الإنسان. لذلك تنص الخطوة الثانية على أداء <strong>1000 تمرين بطن كل يوم</strong> لمدة <strong>1120 يوماً</strong> دون انقطاع.</p>
+                                  <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-1.5">
+                                      <div class="font-bold text-amber-950">أثر هذا التمرين في النظرية الروحانية:</div>
+                                      <p class="text-stone-700">تقوية مخزن الطاقة المركزي في الجسم ومنع تشتت التيارات الروحية، بحيث تبقى التيرونات مترابطة ومشحونة باستمرار.</p>
+                                  </div>`
+                    },
+                    {
+                        title: 'خطوات الحصول على القوة — الخطوة الثالثة: تمرين العقلة (1000 عقلة يومياً)',
+                        visual: `<div class="my-3 p-5 rounded-2xl bg-gradient-to-r from-amber-950 to-stone-900 text-white border border-amber-400/50 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] text-amber-300 font-bold block">التمرين الثالث من أصل 4 تمارين</span>
+                                        <h4 class="text-xl font-extrabold text-white mt-0.5">1,000 عقلة كل يوم</h4>
+                                        <span class="text-xs text-amber-200">المدة الزمنية: 1120 يوماً متواصلاً</span>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 flex items-center justify-center text-2xl font-black">3</div>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base">لتحقيق التوازن الكامل بين قوى الجذب والرفع، يلتزم المتدرب في الخطوة الثالثة بأداء <strong>1000 تمرين عقلة كل يوم</strong> على مدار <strong>1120 يوماً</strong>.</p>
+                                  <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-1.5">
+                                      <div class="font-bold text-amber-950">أثر هذا التمرين في النظرية الروحانية:</div>
+                                      <p class="text-stone-700">تحفيز العمود الفقري والمسارات العصبية الكبرى لنقل الإشارات الروحانية بسرعة فائقة، وبناء القدرة على جذب الأجسام بقوة هائلة.</p>
+                                  </div>`
+                    },
+                    {
+                        title: 'خطوات الحصول على القوة — الخطوة الرابعة: تمرين الأصابع (1000 تمرين أصابع يومياً)',
+                        visual: `<div class="my-3 p-5 rounded-2xl bg-gradient-to-r from-amber-950 to-stone-900 text-white border border-amber-400/50 flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] text-amber-300 font-bold block">التمرين الرابع من أصل 4 تمارين</span>
+                                        <h4 class="text-xl font-extrabold text-white mt-0.5">1,000 تمرين أصابع كل يوم</h4>
+                                        <span class="text-xs text-amber-200">المدة الزمنية: 1120 يوماً متواصلاً</span>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 flex items-center justify-center text-2xl font-black">4</div>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base">تُعد أطراف الأصابع البوابات الدقيقة لإطلاق الطاقة وتوجيهها نحو العالم الخارجي. وتنص الخطوة الرابعة على أداء <strong>1000 تمرين أصابع كل يوم</strong> لمدة <strong>1120 يوماً</strong>.</p>
+                                  <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-1.5">
+                                      <div class="font-bold text-amber-950">أثر هذا التمرين في النظرية الروحانية:</div>
+                                      <p class="text-stone-700">فتح منافذ خروج التيرونات من أطراف اليدين بدقة عالية، لتمكين المتدرب من التحكم الدقيق في توجيه القوة الروحانية وتحريك الأشياء عن بُعد.</p>
+                                  </div>`
+                    },
+                    {
+                        title: '5. القدرات المفترضة بعد إكمال التدريب',
+                        content: `<p class="leading-relaxed mb-3">بعد إكمال التدريب والخطوات الأربع لمدة 1120 يوماً، يمكن للإنسان وفق النظرية استخدام القوة الروحانية والتيرونات للقيام بأمور خارقة مثل:</p>
+                                  <ul class="space-y-2.5 text-sm">
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-hand-sparkles text-amber-600"></i> <strong>تحريك الأشياء عن بعد</strong></li>
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-magnet text-amber-600"></i> <strong>جذب الأجسام بقوة هائلة</strong></li>
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-wind text-amber-600"></i> <strong>التأثير في البيئة من حوله</strong></li>
+                                      <li class="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center gap-2.5"><i class="fa-solid fa-dumbbell text-amber-700"></i> <strong>تحقيق قوة تعادل 1000 طن</strong></li>
+                                  </ul>`
+                    },
+                    {
+                        title: '6. التوقعات والتجارب المقترحة',
+                        content: `<p class="leading-relaxed mb-3">لإثبات النظرية علمياً، يمكن إجراء التجارب التالية:</p>
+                                  <ul class="list-disc list-inside space-y-2 text-sm bg-stone-100 p-4 rounded-xl">
+                                      <li><strong>قياس تأثير القوة الروحانية على الأجسام</strong> بأدوات استشعار دقيقة.</li>
+                                      <li><strong>اختبار قدرة تحريك الأشياء عن بعد</strong> في بيئة معزولة ومضبوطة.</li>
+                                      <li><strong>قياس قوة التيارات الناتجة</strong> ومجالاتها الكهروميكانيكية.</li>
+                                      <li><strong>مقارنة النتائج مع العلوم الحالية</strong> وتحليل الفروق القابلة للقياس.</li>
+                                  </ul>`
+                    },
+                    {
+                        title: '7. الخاتمة',
+                        content: `<p class="leading-relaxed">تفتح <strong>نظرية القوة الروحانية والتيرونات</strong> آفاقاً جديدة لفهم طاقات الإنسان وقدراته الكامنة، وتقدم أساساً علمياً لتطوير تقنيات مستقبلية مذهلة.</p>
+                                  <p class="leading-relaxed text-sm text-stone-700">ورغم أنها فرضية تحتاج إلى المزيد من الأدلة، إلا أنها تمثل خطوة مهمة نحو اكتشاف الإمكانيات الحقيقية لجسم الإنسان.</p>
+                                  <div class="p-5 rounded-xl bg-gradient-to-r from-stone-900 to-amber-950 text-amber-300 text-center font-serif text-lg border border-amber-500/40">
+                                      «المستقبل يبدأ بفكرة... وقد تتحقق بالعلم والإرادة» — العالم محمد عدنان
+                                  </div>`
+                    }
+                ]
+            },
+            {
+                id: 'dawa-theory',
+                pdfFileName: 'nazariyat_al_dawa_mohammed_adnan.pdf',
+                title: 'نظرية الدَّوَة',
+                subtitle: 'النقطة الصغيرة داخل الذرة التي تتحكم بها',
+                author: 'العالم محمد عدنان',
+                category: 'physics',
+                categoryLabel: 'الفيزياء الذرية',
+                price: 35.00,
+                pagesCount: 7,
+                year: '2026',
+                badge: 'حائزة على وسام المجرّة للفيزياء',
+                coverGradient: 'from-slate-900 via-indigo-950 to-slate-900',
+                accentColor: 'text-amber-400',
+                icon: 'fa-atom',
+                summary: 'فرضية فيزيائية تستكشف وجود جسيم متناهي الصغر في قلب كل ذرة يُسمى «الدَّوَة» (أصغر من 10⁻¹⁸ متر)، يعمل كمركز قيادة يتحكم بالذرة كاملة ويصنع الإلكترونات.',
+                pages: [
+                    {
+                        title: 'غلاف الإصدار: نظرية الدَّوَة',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-slate-900 text-center text-white relative overflow-hidden">
+                                    <svg viewBox="0 0 240 160" class="w-56 h-36 mx-auto">
+                                        <ellipse cx="120" cy="80" rx="95" ry="32" fill="none" stroke="#6366f1" stroke-width="1.5" transform="rotate(-25 120 80)"/>
+                                        <ellipse cx="120" cy="80" rx="95" ry="32" fill="none" stroke="#6366f1" stroke-width="1.5" transform="rotate(25 120 80)"/>
+                                        <ellipse cx="120" cy="80" rx="95" ry="32" fill="none" stroke="#6366f1" stroke-width="1.5" transform="rotate(90 120 80)"/>
+                                        <circle cx="112" cy="74" r="9" fill="#ef4444"/><circle cx="128" cy="74" r="9" fill="#3b82f6"/>
+                                        <circle cx="112" cy="86" r="9" fill="#3b82f6"/><circle cx="128" cy="86" r="9" fill="#ef4444"/>
+                                        <circle cx="120" cy="80" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+                                        <circle cx="42" cy="52" r="4.5" fill="#22d3ee"/><circle cx="195" cy="108" r="4.5" fill="#22d3ee"/>
+                                        <text x="175" y="145" fill="#fbbf24" font-size="14" font-weight="bold">الدَّوَة</text>
+                                        <line x1="124" y1="84" x2="170" y2="135" stroke="#fbbf24" stroke-width="1.5"/>
+                                    </svg>
+                                    <div class="text-xs text-amber-300 mt-2">شكل (1): تصوّر للذرة وفي أعماقها الدوة</div>
+                                 </div>`,
+                        content: `<p class="leading-relaxed text-base"><strong>فرضية نظرية:</strong> تفترض هذه النظرية وجود جسم لم يُكتشف بعد داخل الذرّة اسمه <strong>الدَّوَة</strong>، وجمعه <strong>الدَّوَات</strong>.</p>
+                                  <p class="leading-relaxed">وهو أصغر جسم في الكون، أصغر من الذرّة بكثير، ويستقر في داخلها على شكل نقطة صغيرة تتحكم بالذرة كاملة، وتصنع الإلكترونات.</p>
+                                  <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-bold">صاحب النظرية: العالم محمد عدنان</div>`
+                    },
+                    {
+                        title: 'أولاً: المقدمة – الذرّة كما نعرفها',
+                        content: `<p class="leading-relaxed">كل ما حولنا من ماء وهواء وحجر، وحتى أجسامنا، مكوّن من ذرّات. ظن الناس قديماً أن الذرة هي أصغر شيء وأنها لا تنقسم، ثم تبيّن أن داخلها أجساماً أصغر منها.</p>
+                                  <ul class="list-disc list-inside space-y-2 text-sm bg-stone-100 p-4 rounded-xl">
+                                      <li><strong>النواة:</strong> تقع في الوسط وتحتوي على بروتونات موجبة الشحنة ونيوترونات متعادلة.</li>
+                                      <li><strong>الإلكترونات:</strong> جسيمات سالبة الشحنة تحيط بالنواة.</li>
+                                      <li><strong>الكواركات:</strong> جسيمات أصغر تكوّن البروتونات والنيوترونات.</li>
+                                  </ul>
+                                  <div class="p-4 rounded-xl bg-indigo-50 border-r-4 border-indigo-600 text-sm">
+                                      <strong>سؤال النظرية:</strong> إذا كان العلم قد وجد في كل مرة شيئاً أصغر داخل ما ظنه الأصغر، فهل يمكن أن يوجد في أعماق الذرّة جسم أصغر من كل ما عرفناه، وهو الذي يديرها؟
+                                  </div>`
+                    },
+                    {
+                        title: 'ثانياً: ما هي الدَّوَة؟ (مقياس الحجم)',
+                        content: `<p class="leading-relaxed">الدوة بحسب هذه النظرية جسم متناهي الصغر موجود داخل الذرّة على شكل نقطة. وهي ليست إلكتروناً ولا بروتوناً ولا نيوتروناً، بل جسم آخر مختلف.</p>
+                                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-center">
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200 shadow-xs">
+                                          <div class="text-xs text-stone-500">1) الذرّة</div>
+                                          <div class="font-bold text-navy-900 mt-1" dir="ltr">~ 10⁻¹⁰ m</div>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200 shadow-xs">
+                                          <div class="text-xs text-stone-500">2) النواة</div>
+                                          <div class="font-bold text-navy-900 mt-1" dir="ltr">10⁻¹⁵ – 10⁻¹⁴ m</div>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 shadow-xs">
+                                          <div class="text-xs text-amber-800 font-bold">3) الدَّوَة (المفترضة)</div>
+                                          <div class="font-bold text-amber-900 mt-1" dir="ltr">&lt; 10⁻¹⁸ m</div>
+                                      </div>
+                                  </div>
+                                  <p class="text-sm leading-relaxed">لو كبّرنا الذرّة حتى صارت بحجم ملعب كرة قدم، لكانت النواة بحجم حبّة صغيرة في وسطه تقريباً، أما الدَّوَة فتكون أصغر من ذلك بآلاف المرات على الأقل.</p>`
+                    },
+                    {
+                        title: 'ثالثاً: مبادئ النظرية وصفات الدَّوَة الخمس',
+                        content: `<p class="text-sm mb-3">تقوم نظرية الدوة على خمسة مبادئ أساسية:</p>
+                                  <div class="space-y-2.5 text-sm">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>1. الأصغر:</strong> الدَّوَة أصغر جسم في الكون، ولا يوجد داخلها شيء أصغر منها.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>2. الموضع:</strong> توجد في داخل الذرّة على شكل نقطة صغيرة في قلبها.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>3. التحكم:</strong> هي المسؤولة عن التحكم بالذرة كاملة: نواتها وإلكتروناتها.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>4. العدد:</strong> نفترض أن لكل ذرّة دَوَة واحدة، تشبه مركز القيادة فيها.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>5. صنع الإلكترونات:</strong> الدَّوَة هي التي تصنع الإلكترونات وتوجهها.</div>
+                                  </div>
+                                  <p class="text-xs text-stone-600 italic mt-3">تشبيه للتوضيح: الدَّوَة في الذرّة مثل قائد الفرقة الموسيقية؛ حجمه صغير مقارنة بالمسرح، لكن إشارته تحدد حركة الجميع.</p>`
+                    },
+                    {
+                        title: 'رابعاً: كيف تتحكّم الدَّوَة بالذرّة؟',
+                        content: `<p class="leading-relaxed">تقترح النظرية أن الدَّوَة ترسل من مركز الذرّة تأثيراً نسمّيه <strong>«أمر الدَّوَة»</strong> ينتشر في كل الاتجاهات، فيحافظ على تماسك النواة وينظّم سلوك الإلكترونات.</p>
+                                  <div class="p-4 rounded-xl bg-stone-100 border border-stone-200 space-y-2 text-sm">
+                                      <div class="font-bold text-navy-900">مراحل تكوين الإلكترونات وفق الفرضية:</div>
+                                      <div>1) <strong>الدَّوَة</strong> في المركز تصدر الطاقة والتكوين.</div>
+                                      <div>2) <strong>تصنع إلكترونات</strong> جديدة وترسلها إلى محيط الذرة.</div>
+                                      <div>3) <strong>تدور الإلكترونات</strong> حول النواة في مداراتها المنتظمة.</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'خامساً: النظرية أمام العلم الحالي',
+                        content: `<p class="text-xs text-stone-600 mb-3">من الأمانة العلمية أن نفرّق بين ما ثبت بالتجربة وما تفترضه هذه النظرية:</p>
+                                  <div class="overflow-x-auto">
+                                      <table class="w-full text-xs text-right border-collapse border border-stone-300">
+                                          <thead class="bg-navy-900 text-white">
+                                              <tr>
+                                                  <th class="p-2 border border-stone-300">الموضوع</th>
+                                                  <th class="p-2 border border-stone-300">العلم الحالي</th>
+                                                  <th class="p-2 border border-stone-300">نظرية الدوة</th>
+                                              </tr>
+                                          </thead>
+                                          <tbody class="bg-white">
+                                              <tr><td class="p-2 border font-bold">مكونات الذرة</td><td class="p-2 border">إلكترونات ونواة (كواركات)</td><td class="p-2 border">تضيف جسماً جديداً هو الدوة</td></tr>
+                                              <tr><td class="p-2 border font-bold">أصغر الأجسام</td><td class="p-2 border">الإلكترون والكوارك كنقاط</td><td class="p-2 border">الدوة أصغر منها جميعاً</td></tr>
+                                              <tr><td class="p-2 border font-bold">مركز التحكم</td><td class="p-2 border">القوى الأساسية وميكانيكا الكم</td><td class="p-2 border">الدوة هي مركز التحكم</td></tr>
+                                              <tr><td class="p-2 border font-bold">الدليل</td><td class="p-2 border">تجارب كثيرة ودقيقة</td><td class="p-2 border">لا يوجد دليل تجريبي بعد</td></tr>
+                                          </tbody>
+                                      </table>
+                                  </div>`
+                    },
+                    {
+                        title: 'سادساً: كيف يمكن اختبارها؟ والخاتمة',
+                        content: `<p class="text-sm leading-relaxed">الأجسام الصغيرة جداً لا تُرى بالمجهر العادي، وإنما يبحث العلماء عنها بتصادم الجسيمات بطاقات عالية في المسرعات، ثم دراسة نواتج التصادم:</p>
+                                  <ul class="list-disc list-inside text-xs sm:text-sm space-y-1.5 bg-white p-4 rounded-xl border border-stone-200">
+                                      <li><strong>البحث عن بنية داخلية:</strong> انحراف الجسيمات المتصادمة بشكل غير متوقع.</li>
+                                      <li><strong>قياس دقيق للذرّات:</strong> البحث عن فرق طاقة في الإلكترونات لا تفسره ميكانيكا الكم.</li>
+                                      <li><strong>شرط النفي:</strong> تحدّد النظرية مسبقاً النتيجة التي لو ظهرت لاعتُبرت خاطئة.</li>
+                                  </ul>
+                                  <div class="p-4 rounded-xl bg-navy-900 text-white text-center font-serif text-base">
+                                      «هل في قلب الذرّة نقطة تديرها كلها؟» — كل اكتشاف كبير يبدأ بسؤال.
+                                  </div>`
+                    }
+                ]
+            },
+            {
+                id: 'jerom-part1',
+                pdfFileName: 'nazariyat_al_jerom_part1_mohammed_adnan.pdf',
+                title: 'نظرية الجيروم (الجزء الأول)',
+                subtitle: 'محرك العضلة من الداخل — نظرية جديدة في علم الأحياء',
+                author: 'العالم محمد عدنان',
+                category: 'biology',
+                categoryLabel: 'علم الأحياء والفسيولوجيا',
+                price: 25.00,
+                pagesCount: 7,
+                year: '2026',
+                badge: 'الجزء الأول التأسيسي',
+                coverGradient: 'from-teal-950 via-emerald-900 to-slate-900',
+                accentColor: 'text-emerald-400',
+                icon: 'fa-dna',
+                summary: 'تطرح هذه النظرية اكتشافاً افتراضياً لعضيّ خلوي متخصص داخل الخلايا العضلية يُدعى «جيروم»، يعمل كمحرك داخلي يطلق طاقة خاصة لتحريك الألياف العضلية.',
+                pages: [
+                    {
+                        title: 'نظرية جديدة في علم الأحياء: جيروم',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-emerald-950 text-white text-center">
+                                    <i class="fa-solid fa-dna text-4xl text-emerald-400 mb-3"></i>
+                                    <h4 class="text-xl font-bold">جيروم... محرك العضلة من الداخل</h4>
+                                    <p class="text-xs text-emerald-200 mt-1">إعداد العالم محمد عدنان</p>
+                                 </div>`,
+                        content: `<p class="text-base leading-relaxed">هل تخيلت أن داخل خلايا عضلاتنا يوجد عضي صغير يسمى <strong>«جيروم»</strong> يطلق طاقة خاصة تحرك الذراع أو العضلة؟</p>
+                                  <p class="leading-relaxed">هذه النظرية تفتح آفاقاً جديدة لفهم كيف تعمل عضلات الجسم البشري بكفاءة وسرعة فائقة.</p>`
+                    },
+                    {
+                        title: 'ما هو جيروم؟',
+                        content: `<p class="leading-relaxed"><strong>جيروم</strong> هو عضي عضلي جديد نعتقد أنه يوجد داخل الخلية العضلية، ويعمل كمصدر للطاقة الخاصة التي تحرك العضلة.</p>
+                                  <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm font-semibold">
+                                      يشبه جيروم الميتوكوندريا في كونه مولداً للطاقة، ولكنه أكثر تخصصاً في عمل الأنسجة العضلية.
+                                  </div>`
+                    },
+                    {
+                        title: 'أين يوجد جيروم؟',
+                        content: `<p class="leading-relaxed">يوجد جيروم داخل <strong>الخلية العضلية</strong>، ويتمركز بشكل استراتيجي قريباً جداً من الألياف العضلية ومعها في <strong>السيتوبلازم</strong> لضمان سرعة وصول الطاقة لحظة الحاجة للحركة.</p>`
+                    },
+                    {
+                        title: 'كيف يعمل جيروم؟',
+                        content: `<p class="leading-relaxed">عند الحاجة إلى الحركة، يقوم جيروم بتحويل المواد الغذائية داخل الخلية إلى طاقة خاصة (ATP) بكفاءة عالية، ثم يطلقها تدريجياً لتتحرك الألياف العضلية.</p>
+                                  <div class="flex items-center justify-center gap-3 my-5 text-xs sm:text-sm font-bold">
+                                      <span class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-800">مواد غذائية</span>
+                                      <i class="fa-solid fa-arrow-left text-emerald-600"></i>
+                                      <span class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white shadow-md">عضي جيروم</span>
+                                      <i class="fa-solid fa-arrow-left text-emerald-600"></i>
+                                      <span class="px-4 py-2.5 rounded-xl bg-amber-400 text-navy-950">طاقة (ATP)</span>
+                                  </div>`
+                    },
+                    {
+                        title: 'كيف تنتقل الطاقة إلى العضلة؟',
+                        content: `<p class="leading-relaxed">تنتقل طاقة جيروم مباشرة إلى الألياف العضلية وتسبب انزلاق البروتينات المتخصصة (<strong>الأكتين والميوسين</strong>)، مما يؤدي إلى انقباض العضلة وتحريك الذراع أو أي جزء من الجسم.</p>`
+                    },
+                    {
+                        title: 'أهمية نظرية جيروم',
+                        content: `<ul class="space-y-3 text-sm">
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-emerald-600"></i> تفسير أدق لكيفية عمل العضلات وانقباضها.</li>
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-emerald-600"></i> المساعدة في تطوير علاجات طبية لضعف العضلات.</li>
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-emerald-600"></i> تحسين الأداء الرياضي والبدني.</li>
+                                      <li class="p-3 rounded-xl bg-white border border-stone-200 flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-emerald-600"></i> فتح مجال لأبحاث جديدة في علم الأحياء الخلوي.</li>
+                                  </ul>`
+                    },
+                    {
+                        title: 'خلاصة الجزء الأول',
+                        content: `<p class="leading-relaxed">يمثل عضي جيروم حجر الأساس في تصورنا الجديد لفسيولوجيا الحركة العضلية، ويمهّد الطريق للجزء الثاني الذي يكشف عن نوع الطاقة الكهربائية المستقلة (BTR).</p>`
+                    }
+                ]
+            },
+            {
+                id: 'jerom-part2',
+                pdfFileName: 'nazariyat_jerom_part2.pdf',
+                title: 'نظرية الجيروم (الجزء الثاني: طاقة BTR)',
+                subtitle: 'دور العضي الجديد في إنتاج طاقة BTR الكهربائية وتحريك العضلات',
+                author: 'العالم محمد عدنان طعاني',
+                category: 'biology',
+                categoryLabel: 'الطاقة الحيوية والأحياء',
+                price: 30.00,
+                pagesCount: 7,
+                year: '2026',
+                badge: 'إصدار متقدم 2026',
+                coverGradient: 'from-blue-950 via-cyan-900 to-slate-900',
+                accentColor: 'text-cyan-400',
+                icon: 'fa-bolt',
+                summary: 'استكمال متعمق لنظرية الجيروم يكشف عن آلية أكسدة الأكسجين المباشرة لإنتاج طاقة كهربائية حيوية قوية تُسمى (BTR) تعمل حتى في غياب جزيئات ATP.',
+                pages: [
+                    {
+                        title: 'نظرية جيروم — الجزء الثاني (BTR)',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-gradient-to-r from-blue-950 to-cyan-900 text-white text-center">
+                                    <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-mono mb-2">BIO-ELECTRIC ENERGY</div>
+                                    <h4 class="text-2xl font-extrabold text-amber-400">طاقة BTR</h4>
+                                    <p class="text-xs text-cyan-100 mt-1">من أعمال العالم محمد عدنان طعاني • 2026</p>
+                                 </div>`,
+                        content: `<p class="leading-relaxed">بحث متقدم حول العضي الجديد المقترح (جيروم) ودوره في إنتاج طاقة <strong>BTR</strong> الكهربائية وتحريك العضلات.</p>`
+                    },
+                    {
+                        title: 'مقدمة الجزء الثاني',
+                        content: `<p class="leading-relaxed">بعد أن قدمنا في الجزء الأول الفكرة الأساسية حول العضي الجديد (جيروم)، نستكمل في هذا الجزء شرح التفاصيل الكاملة لعمل جيروم، وكيفية إنتاج طاقة <strong>BTR</strong>، وآلية تفاعله مع الأكسجين، وأهميته في الجسم الحي.</p>
+                                  <div class="p-4 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-950 text-sm font-bold">
+                                      جيروم ليس مجرد عضيّ عادي، بل هو مصدر قوي للطاقة الكهربائية (BTR) التي تحرك العضلات وتدعم الحياة.
+                                  </div>`
+                    },
+                    {
+                        title: 'ما هو الجيروم وخصائصه الفريدة؟',
+                        content: `<p class="leading-relaxed mb-3">جيروم هو عضي جديد يوجد داخل الخلية العضلية، ويتميز بقدرته الفريدة على إنتاج طاقة كهربائية قوية تسمى <strong>BTR</strong>.</p>
+                                  <ul class="space-y-2 text-sm bg-white p-4 rounded-xl border border-stone-200">
+                                      <li>• إنتاج طاقة كهربائية قوية ومباشرة (BTR).</li>
+                                      <li>• العمل باستخدام الأكسجين فقط دون تعقيدات كيميائية طويلة.</li>
+                                      <li>• القدرة على إنتاج BTR حتى في غياب ATP.</li>
+                                      <li>• المساهمة الأساسية في انقباض العضلات السريع.</li>
+                                  </ul>`
+                    },
+                    {
+                        title: 'كيف ينتج الجيروم طاقة BTR؟ (المراحل الأربع)',
+                        content: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200">
+                                          <span class="text-xs font-bold text-cyan-700">1. امتصاص الأكسجين</span>
+                                          <p class="text-xs text-stone-600 mt-1">يدخل الأكسجين إلى الجيروم عبر غشائه الخاص.</p>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200">
+                                          <span class="text-xs font-bold text-cyan-700">2. أكسدة الأكسجين</span>
+                                          <p class="text-xs text-stone-600 mt-1">يقوم الجيروم بأكسدة الأكسجين وتحويله مباشرة إلى طاقة.</p>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200">
+                                          <span class="text-xs font-bold text-cyan-700">3. إنتاج طاقة BTR</span>
+                                          <p class="text-xs text-stone-600 mt-1">تنتج الطاقة على شكل شحنة كهربائية قوية (BTR).</p>
+                                      </div>
+                                      <div class="p-3.5 rounded-xl bg-white border border-stone-200">
+                                          <span class="text-xs font-bold text-cyan-700">4. تحريك العضلات</span>
+                                          <p class="text-xs text-stone-600 mt-1">تنتقل طاقة BTR إلى الألياف العضلية وتسبب انقباضها.</p>
+                                      </div>
+                                  </div>`
+                    },
+                    {
+                        title: 'دور الجيروم في الجسم البشري',
+                        content: `<ul class="space-y-2.5 text-sm">
+                                      <li class="p-3 rounded-lg bg-stone-100"><strong>1.</strong> يوفر طاقة كهربائية قوية لحركة العضلات الفورية.</li>
+                                      <li class="p-3 rounded-lg bg-stone-100"><strong>2.</strong> يدعم الأنشطة الحيوية التي تتطلب طاقة عالية ومجهوداً شاقاً.</li>
+                                      <li class="p-3 rounded-lg bg-stone-100"><strong>3.</strong> يعمل كطاقة احتياطية حيوية عند نقص مخزون ATP.</li>
+                                      <li class="p-3 rounded-lg bg-stone-100"><strong>4.</strong> يساهم في تحسين الأداء البدني والذهني.</li>
+                                  </ul>`
+                    },
+                    {
+                        title: 'مزايا الجيروم وأهميته الطبية',
+                        content: `<div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                                      <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200"><strong>طاقة قوية وسريعة:</strong> يوفر BTR بكفاءة عالية.</div>
+                                      <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200"><strong>استقلالية الطاقة:</strong> يعمل دون الحاجة إلى ATP.</div>
+                                      <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200"><strong>الاعتماد على الأكسجين فقط:</strong> مصدر بسيط وفعال.</div>
+                                      <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200"><strong>دعم الحياة:</strong> بقاء الجسم نشيطاً لفترات أطول.</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'الخلاصة والنتائج: جيروم ... طاقة بلا حدود',
+                        content: `<p class="leading-relaxed">تقترح نظرية جيروم الجزء الثاني أن الجيروم هو عضي ثوري ينتج طاقة كهربائية قوية (BTR) من خلال أكسدة الأكسجين مباشرة، مما يجعله مختلفاً عن الميتوكوندريا ومفتاحاً لمستقبل الطب والطاقة الحيوية.</p>`
+                    }
+                ]
+            },
+            {
+                id: 'water-magnetism',
+                pdfFileName: 'water_magnetism_hypothesis_mohammed_adnan.pdf',
+                title: 'القوة المغناطيسية بين الذرات',
+                subtitle: 'فرضية حول التجاذب بين جزيئات الماء وتكوّن القطرات',
+                author: 'العالم محمد عدنان طعاني',
+                category: 'earth',
+                categoryLabel: 'فيزياء المادة والجزيئات',
+                price: 22.00,
+                pagesCount: 7,
+                year: '2026',
+                badge: 'دراسة جزيئية مصورة',
+                coverGradient: 'from-sky-950 via-blue-900 to-indigo-950',
+                accentColor: 'text-sky-400',
+                icon: 'fa-droplet',
+                summary: 'فرضية تتساءل عن سبب تماسك جزيئات الماء (H2O) وتجمعها في قطرات، مقترحةً وجود تأثير مغناطيسي متبادل بين مكونات الذرات يساهم في تقاربها.',
+                pages: [
+                    {
+                        title: 'القوة المغناطيسية بين الذرات (تجاذب الماء)',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-sky-950 text-white text-center">
+                                    <i class="fa-solid fa-droplet text-4xl text-sky-400 mb-2"></i>
+                                    <h4 class="text-lg font-bold">فرضية التجاذب المغناطيسي بين جزيئات الماء</h4>
+                                    <p class="text-xs text-sky-200 mt-1">زاوية جزيء الماء 104.5° • إعداد: محمد عدنان طعاني</p>
+                                 </div>`,
+                        content: `<p class="leading-relaxed">تقترح النظرية أن جزيئات الماء قد تتجاذب فيما بينها بفعل قوة مغناطيسية مفترضة بين مكوناتها، وأن هذا التجاذب قد يساهم في تقارب الجزيئات وتماسك الماء وتجمع قطراته.</p>`
+                    },
+                    {
+                        title: '1. ممّ يتكوّن الماء؟',
+                        content: `<p class="leading-relaxed">يتكون الماء من وحدات دقيقة تسمّى الجزيئات، ويرمز له بالصيغة الكيميائية <strong>H₂O</strong>، أي إن كل جزيء ماء يتكوّن من ذرة أكسجين واحدة (O) وذرتي هيدروجين (H) بزاوية 104.5°.</p>
+                                  <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sm">
+                                      <strong>نقطة الانطلاق:</strong> بما أن الماء يتكوّن من أعداد هائلة من الجزيئات، فما الذي يجعل هذه الجزيئات تتقارب وتبقى متماسكة؟
+                                  </div>`
+                    },
+                    {
+                        title: '2. التجاذب بين جزيئات الماء',
+                        content: `<div class="space-y-3 text-sm">
+                                      <div class="p-3 rounded-xl bg-white border border-stone-200"><strong>1 - وجود الجزيئات:</strong> الماء يتكوّن من أعداد هائلة من جزيئات H₂O.</div>
+                                      <div class="p-3 rounded-xl bg-white border border-stone-200"><strong>2 - التجاذب المفترض:</strong> تفترض النظرية وجود تأثير مغناطيسي متبادل بين الجزيئات.</div>
+                                      <div class="p-3 rounded-xl bg-white border border-stone-200"><strong>3 - التقارب والتماسك:</strong> يساعد التأثير المفترض على تقريب الجزيئات بعضها من بعض.</div>
+                                  </div>`
+                    },
+                    {
+                        title: '3. كيف تتكوّن قطرات الماء؟',
+                        content: `<p class="leading-relaxed mb-3">عندما نرى قطرة ماء على زجاج أو ورقة أو سطح أملس، فإننا نرى كمية من الماء متجمعة في مساحة صغيرة:</p>
+                                  <ul class="list-disc list-inside text-sm space-y-1.5 bg-stone-100 p-4 rounded-xl">
+                                      <li><strong>قطرات المطر:</strong> تجمع الماء في قطرات منفصلة أثناء سقوطه.</li>
+                                      <li><strong>قطرة على ورقة:</strong> بقاء الماء متجمعاً بدلاً من الانتشار فوراً.</li>
+                                      <li><strong>اتحاد القطرات:</strong> التقاء قطرات صغيرة لتكوين قطرة أكبر.</li>
+                                  </ul>`
+                    },
+                    {
+                        title: '4. المجال المغناطيسي في التصوّر',
+                        content: `<p class="leading-relaxed">وفق هذا التصوّر، إذا كان لكل جزيء أو لمكوّناته تأثير مغناطيسي، فقد تتشكل شبكة من التأثيرات المتبادلة بين مجموعات الجزيئات.</p>
+                                  <p class="text-xs font-bold text-navy-900 mt-3">أسئلة لتطوير النظرية: هل تتغير شدة هذه القوة باختلاف المسافة أو درجة حرارة الماء؟</p>`
+                    },
+                    {
+                        title: '5. كيف نعرض الفكرة ونختبرها؟',
+                        content: `<p class="text-sm leading-relaxed">لجعل الفكرة قابلة للدراسة العلمية: يجب تحديد القوة المقترحة بدقة، ووضع تنبؤ قابل للقياس بالتجربة، وإعادة التجربة للتحقق من ثبات النتائج ومقارنتها بالتفسيرات المعروفة.</p>`
+                    },
+                    {
+                        title: '6. التصحيح العلمي المختصر والأمانة البحثية',
+                        content: `<div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-sm leading-relaxed text-amber-950">
+                                      <strong>ملاحظة علمية:</strong> علمياً، تماسك الماء وتكوّن قطراته يُفسّران أساساً بقطبية جزيئات الماء والروابط الهيدروجينية والتجاذبات الكهربائية، وليس بقوة مغناطيسية مثبتة بين جزيئاته. لذلك تبقى فكرة التجاذب المغناطيسي في هذا العمل فرضية شخصية غير مثبتة تحتاج إلى اختبار تجريبي.
+                                  </div>`
+                    }
+                ]
+            },
+            {
+                id: 'earth-core-magnet',
+                pdfFileName: 'فرضية_محمد_عدنان_خمس_صفحات.pdf',
+                title: 'باطن الأرض والجاذبية',
+                subtitle: 'هل يمكن أن يكون باطن الأرض مغناطيساً عملاقاً يسبب الجاذبية؟',
+                author: 'العالم محمد عدنان',
+                category: 'earth',
+                categoryLabel: 'الفيزياء الأرضية والفلك',
+                price: 20.00,
+                pagesCount: 5,
+                year: '2026',
+                badge: 'بحث استكشافي • 5 صفحات',
+                coverGradient: 'from-amber-950 via-stone-900 to-navy-950',
+                accentColor: 'text-amber-400',
+                icon: 'fa-earth-americas',
+                summary: 'بحث استكشافي في المعادن المنصهرة في لب الأرض (الحديد والنيكل) والمجال المغناطيسي، يطرح تساؤلاً حول وجود صلة أعمق بين المغناطيسية الأرضية وقوة الجاذبية.',
+                pages: [
+                    {
+                        title: 'فرضية علمية استكشافية: باطن الأرض والجاذبية',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-stone-900 text-white text-center">
+                                    <i class="fa-solid fa-earth-americas text-4xl text-amber-400 mb-2"></i>
+                                    <h4 class="text-lg font-bold">هل يمكن أن يكون باطن الأرض مغناطيساً عملاقاً يسبب الجاذبية؟</h4>
+                                    <p class="text-xs text-stone-300 mt-1">بحث استكشافي في المعادن المنصهرة والمجال المغناطيسي • إعداد العالم محمد عدنان</p>
+                                 </div>`,
+                        content: `<p class="text-sm text-center text-stone-600">نسخة من خمس صفحات تستكشف العلاقة بين أعماق كوكب الأرض والقوى التي تجذب الأجسام نحو سطحه.</p>`
+                    },
+                    {
+                        title: '1. عرض الفرضية وسؤال البحث',
+                        content: `<p class="leading-relaxed">تقترح فرضية محمد عدنان أن المعادن الموجودة في أعماق الأرض، وخصوصاً <strong>الحديد والنيكل</strong>، تعرضت لحرارة وضغط شديدين فأصبحت أجزاء منها منصهرة، ومع حركتها عبر زمن طويل تكوّن نظام مغناطيسي بالغ الضخامة قد يكون مرتبطاً بقوة الجاذبية.</p>
+                                  <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm mt-3">
+                                      <strong>سؤال البحث:</strong> هل يمكن لقوى ناتجة عن حركة المعادن المنصهرة في باطن الأرض أن تفسر مقدار الجاذبية واتجاهها وتأثيرها في جميع المواد؟
+                                  </div>`
+                    },
+                    {
+                        title: '2. ماذا يوجد داخل الأرض؟',
+                        content: `<div class="space-y-2.5 text-sm">
+                                      <div class="p-3 rounded-lg bg-sky-50 border border-sky-200"><strong>القشرة:</strong> الطبقة الصخرية الخارجية الرقيقة.</div>
+                                      <div class="p-3 rounded-lg bg-amber-50 border border-amber-200"><strong>الوشاح:</strong> صخور ساخنة سميكة تتحرك ببطء.</div>
+                                      <div class="p-3 rounded-lg bg-orange-100 border border-orange-300"><strong>اللب الخارجي:</strong> معدن سائل (حديد ونيكل) موصل للكهرباء يولّد المجال المغناطيسي.</div>
+                                      <div class="p-3 rounded-lg bg-yellow-100 border border-yellow-300"><strong>اللب الداخلي:</strong> معدن صلب شديد الكثافة.</div>
+                                  </div>`
+                    },
+                    {
+                        title: '3. العلاقة المقترحة بين المغناطيسية والجاذبية',
+                        content: `<p class="leading-relaxed">المجال المغناطيسي للأرض ظاهرة مثبتة تنشأ من حركة الحديد السائل في اللب الخارجي. لكن الجاذبية تختلف عن المغناطيسية المعروفة في أنها تؤثر في جميع الأجسام سواء كانت حديدية أم غير مغناطيسية (كالخشب والماء).</p>
+                                  <p class="text-sm text-stone-700 mt-2">لكي تصبح هذه الفرضية تفسيراً مقبولاً، يجب أن تشرح لماذا تسقط الأجسام غير المغناطيسية أيضاً، ولماذا تتبع الأقمار والمدارات قوانين الجاذبية.</p>`
+                    },
+                    {
+                        title: '4. كيف يمكن اختبار الفرضية؟ والخلاصة',
+                        content: `<ul class="list-disc list-inside text-sm space-y-1.5 mb-4">
+                                      <li>وضع معادلة تحدد القوة المتوقعة من المعادن والمجال المغناطيسي.</li>
+                                      <li>حساب ما إذا كانت هذه القوة تكفي لتفسير تسارع الجاذبية قرب سطح الأرض.</li>
+                                      <li>مقارنة تأثيرها على الحديد والخشب والماء واختبارها مقابل قياسات الأقمار الصناعية.</li>
+                                  </ul>
+                                  <div class="p-3.5 rounded-xl bg-navy-900 text-white text-xs leading-relaxed">
+                                      <strong>الخلاصة:</strong> تُعرض فرضية محمد عدنان هنا بوصفها فكرة علمية قابلة للاختبار والقياس وليست حقيقة علمية مؤكدة بعد.
+                                  </div>`
+                    }
+                ]
+            },
+            {
+                id: 'maqsha-tironat',
+                pdfFileName: 'فرضية_المقشة_محمد_عدنان_طعاني.pdf',
+                title: 'موسوعة الفرضيات الفيزيائية: المقشّة والتيرونات',
+                subtitle: 'دراستان نظريتان في الغلاف الكهربائي للسلك وجسيمات الإشارات',
+                author: 'العالم محمد عدنان طعاني',
+                category: 'physics',
+                categoryLabel: 'الكهرومغناطيسية والاتصالات',
+                price: 28.00,
+                pagesCount: 7,
+                year: '2026',
+                badge: 'إصدار مزدوج • دراستان',
+                coverGradient: 'from-slate-900 via-teal-950 to-navy-950',
+                accentColor: 'text-teal-400',
+                icon: 'fa-wave-square',
+                summary: 'يضم هذا الإصدار فرضيتين فيزيائيتين: «فرضية المقشّة» حول الغلاف الكهربائي غير المرئي المحيط بالأسلاك الموصلة، و«فرضية التيرونات» حول الجسيمات الدقيقة الناقلة للإشارات اللاسلكية.',
+                pages: [
+                    {
+                        title: 'القسم الأول: فرضية المقشّة (الغلاف الكهربائي غير المرئي)',
+                        content: `<p class="leading-relaxed"><strong>هل يمكن أن تحيط بالسلك طبقة غير مرئية؟</strong></p>
+                                  <p class="text-sm leading-relaxed">تلاحظ الفرضية أن الأسلاك تنقل الكهرباء داخل أجهزتنا وقد تتعرض للتلف أو القطع مع مرور الوقت، فتطرح تساؤلاً: هل توجد حول السلك طبقة غير مرئية مرتبطة بالإلكترونات أو الكهرباء يمكن أن تؤدي دوراً يشبه الغلاف الواقي؟</p>`
+                    },
+                    {
+                        title: 'المقشّة: الإلكترونات والمجال المغناطيسي حول السلك',
+                        content: `<p class="text-sm leading-relaxed">في العلم المعروف، تتحرك الإلكترونات الحرة حركة انجرافية <strong>داخل</strong> الموصل المعدني، وينشأ حول السلك مجال مغناطيسي غير مرئي عند مرور التيار.</p>
+                                  <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                                      <strong>تنبيه السلامة العلمية:</strong> لا تجارب على كهرباء المنزل! أي دراسة عملية تكون بنموذج آمن غير موصول وبإشراف مختص. وتبقى فرضية المقشّة فكرة تخيلية تحتاج إلى دليل تجريبي يثبت وجود أثر وقائي قابل للقياس.
+                                  </div>`
+                    },
+                    {
+                        title: 'القسم الثاني: فرضية التيرونات (جسيمات الإشارات)',
+                        content: `<p class="leading-relaxed"><strong>تصوّر افتراضي لجسيمات دقيقة مرتبطة بالإشارات اللاسلكية</strong></p>
+                                  <p class="text-sm leading-relaxed">نضغط زر ريموت التلفزيون فتصل الأوامر، ونقرّب البطاقة اللاتلامسية من القارئ فتنتقل البيانات من دون سلك. تنطلق الفرضية من سؤال: هل توجد جسيمات دقيقة جداً أطلق عليها المؤلف اسم <strong>«تيرون»</strong> وجمعها <strong>«تيرونات»</strong> وراء انتقال هذه الإشارات؟</p>`
+                    },
+                    {
+                        title: 'التيرونات أمام العلم المعروف (الأشعة تحت الحمراء و NFC)',
+                        content: `<p class="text-sm leading-relaxed">يوضح العلم الحالي أن أجهزة التحكم تستخدم الأشعة تحت الحمراء، بينما تستخدم البطاقات اللاتلامسية موجات راديوية وتقنيات مثل RFID و NFC.</p>
+                                  <p class="text-sm leading-relaxed mt-2">أما <strong>التيرونات</strong> فهي اقتراح افتراضي لجسيمات دقيقة لم تُرصد علمياً بعد، وتحتاج إلى تحديد خصائصها الفيزيائية وتمييزها عن الفوتونات.</p>`
+                    },
+                    {
+                        title: 'منهجية اختبار فرضيتي المقشّة والتيرونات',
+                        content: `<div class="space-y-2 text-sm">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>1. صياغة تنبؤ محدد:</strong> تحديد نتيجة تتوقعها الفرضية ولا تفسرها النماذج المعروفة.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>2. تصميم تجربة آمنة:</strong> استخدام أجهزة قياس مخبرية دقيقة تحت إشراف مختصين.</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>3. تكرار القياس والمراجعة المستقلة:</strong> نشر البيانات ليتحقق منها باحثون آخرون.</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'الأسئلة المفتوحة للباحثين',
+                        content: `<ul class="list-disc list-inside text-sm space-y-2 bg-stone-100 p-4 rounded-xl">
+                                      <li>هل توجد أدلة قابلة للقياس على جسيم التيرون؟</li>
+                                      <li>ما الخاصية الفيزيائية التي تميّزه عن الفوتونات المعروفة؟</li>
+                                      <li>هل يمكن رصد أي تأثير فيزيائي واقٍ للمجالات المحيطة بالموصلات؟</li>
+                                  </ul>`
+                    },
+                    {
+                        title: 'خاتمة الموسوعة الفيزيائية',
+                        content: `<div class="p-5 rounded-xl bg-navy-900 text-white text-center font-serif text-base">
+                                      «العلم يبدأ بسؤال، ويتقدم بالدليل. وقوة الفرضية تأتي من التجربة والبرهان.»
+                                  </div>`
+                    }
+                ]
+            },
+            {
+                id: 'fifty-hadiths',
+                pdfFileName: 'al_50_hadith_mohammed_adnan.pdf',
+                title: 'محمد الـ 50 المحمدية',
+                subtitle: 'خمسون حديثاً نبوياً مختاراً من صحيح البخاري وصحيح مسلم',
+                author: 'جمعه ورتبه: محمد عدنان',
+                category: 'islamic',
+                categoryLabel: 'مخطوطات من نور النبوة',
+                price: 18.00,
+                pagesCount: 6,
+                year: '2026',
+                badge: 'نسخة تذكارية مُخرّجة',
+                coverGradient: 'from-emerald-950 via-teal-900 to-amber-950',
+                accentColor: 'text-gold-400',
+                icon: 'fa-book-quran',
+                summary: 'مختارات جامعة لخمسين حديثاً نبوياً صحيحاً من جوامع الكلم في العقيدة والأخلاق والآداب والعبادات، جمعها ورتبها محمد عدنان مع تخريج مختصر لكل حديث.',
+                pages: [
+                    {
+                        title: 'مخطوطات من نور النبوة: محمد الـ 50 المحمدية',
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-gradient-to-br from-emerald-950 to-navy-950 text-white text-center border border-gold-500/40">
+                                    <i class="fa-solid fa-book-quran text-4xl text-gold-400 mb-2"></i>
+                                    <h4 class="text-2xl font-serif font-bold text-gold-400">محمد الـ 50 المحمدية</h4>
+                                    <p class="text-xs text-slate-200 mt-1">خمسون حديثاً نبوياً مختاراً من صحيح البخاري وصحيح مسلم</p>
+                                    <p class="text-xs text-amber-300 mt-2">جمعه ورتبه: محمد عدنان</p>
+                                 </div>`,
+                        content: `<p class="text-sm text-center text-stone-600">نسخة تذكارية مرتبة ومخرّجة من أصح كتب السنة النبوية المشرفة.</p>`
+                    },
+                    {
+                        title: 'أحاديث الإخلاص وأركان الإسلام والأخلاق (1 – 10)',
+                        content: `<div class="space-y-3 text-sm font-serif">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>1.</strong> «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى» <span class="text-xs font-sans text-stone-500">(البخاري 1، مسلم 1907)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>2.</strong> «بُنِيَ الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمداً رسول الله، وإقام الصلاة، وإيتاء الزكاة، والحج، وصوم رمضان» <span class="text-xs font-sans text-stone-500">(متفق عليه)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>3.</strong> «الحلال بيّن، والحرام بيّن، وبينهما أمور مشتبهات...» <span class="text-xs font-sans text-stone-500">(متفق عليه)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>4.</strong> «المسلم من سلم المسلمون من لسانه ويده» <span class="text-xs font-sans text-stone-500">(متفق عليه)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>5.</strong> «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» <span class="text-xs font-sans text-stone-500">(متفق عليه)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>6–10.</strong> «من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت» • «لا تغضب» • «يسّروا ولا تعسّروا» • «الدين النصيحة» • «الطهور شطر الإيمان».</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'أحاديث المعروف والرحمة وحسن الخلق (11 – 20)',
+                        content: `<div class="space-y-2.5 text-sm font-serif">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>11–13.</strong> «الكلمة الطيبة صدقة» • «كل معروف صدقة» • «لا تحقرن من المعروف شيئاً، ولو أن تلقى أخاك بوجه طلق».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>14.</strong> «إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم» <span class="text-xs font-sans text-stone-500">(مسلم 2564)</span></div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>15–16.</strong> «من لا يرحم لا يُرحم» • «ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>17–20.</strong> «من غشنا فليس منا» • «المسلم أخو المسلم، لا يظلمه ولا يخذله ولا يحقره» • «لا يدخل الجنة من كان في قلبه مثقال ذرة من كبر» • «إن الله كتب الإحسان على كل شيء».</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'أحاديث الذكر والصلاة والصيام (21 – 30)',
+                        content: `<div class="space-y-2.5 text-sm font-serif">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>21–22.</strong> «أحب الأعمال إلى الله أدومها وإن قل» • «كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده سبحان الله العظيم».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>23–25.</strong> «من قال: سبحان الله وبحمده، في يوم مائة مرة، حُطّت خطاياه وإن كانت مثل زبد البحر» • «لا حول ولا قوة إلا بالله كنز من كنوز الجنة» • «من صلى عليّ واحدة، صلى الله عليه عشراً».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>26–30.</strong> «صلوا كما رأيتموني أصلي» • «صوموا لرؤيته وأفطروا لرؤيته» • «من صام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه» • «من قام ليلة القدر إيماناً واحتساباً...» • «العمرة إلى العمرة كفارة لما بينهما».</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'أحاديث العلم والقرآن وصلة الرحم (31 – 40)',
+                        content: `<div class="space-y-2.5 text-sm font-serif">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>31–34.</strong> «من يرد الله به خيراً يفقهه في الدين» • «خيركم من تعلم القرآن وعلمه» • «بلغوا عني ولو آية» • «إن الله جميل يحب الجمال».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>35–38.</strong> «لا يدخل الجنة قاطع رحم» • «من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة» • «من دل على خير فله مثل أجر فاعله» • «من ستر مسلماً ستره الله في الدنيا والآخرة».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>39–40.</strong> «إياكم والظن، فإن الظن أكذب الحديث» • «آية المنافق ثلاث: إذا حدث كذب، وإذا وعد أخلف، وإذا اؤتمن خان».</div>
+                                  </div>`
+                    },
+                    {
+                        title: 'أحاديث الإيمان وحقوق الجار والرفق والتواضع (41 – 50)',
+                        content: `<div class="space-y-2.5 text-sm font-serif">
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>41–44.</strong> «الحياء شعبة من الإيمان» • «من كان يؤمن بالله واليوم الآخر فليكرم جاره» • «لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده والناس أجمعين» • «من كان في حاجة أخيه كان الله في حاجته».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>45–47.</strong> «لا تحاسدوا، ولا تباغضوا، ولا تدابروا، وكونوا عباد الله إخواناً» • «فلا يؤذ جاره» • «فليكرم ضيفه».</div>
+                                      <div class="p-3 rounded-lg bg-white border border-stone-200"><strong>48–50.</strong> «إن الرفق لا يكون في شيء إلا زانه، ولا ينزع من شيء إلا شانه» • «وما تواضع أحد لله إلا رفعه الله» • «لا يدخل الجنة من لا يأمن جاره بوائقه».</div>
+                                  </div>`
+                    }
+                ]
+            }
+        ];
+
+        // القائمة الفعالة للكتب والقصص (تدمج الكتب الافتراضية + القصص/النظريات المضافة)
+        let booksCatalog = [...defaultBooksCatalog];
+
+        // تخزين ملفات PDF المرفوعة في الذاكرة + IndexedDB حتى تبقى محفوظة
+        const uploadedPdfBlobsMap = new Map();
+        let selectedPdfFile = null;
+
+        // حالة التطبيق (المحفظة، الكتب المشتراة، القصص المضافة، سجل العمليات)
+        let appState = {
+            balance: 250.00,
+            cardNumber: '4532 7109 3421 8841',
+            cardExpiry: '09/29',
+            cardCvv: '742',
+            ownedBookIds: [],
+            customStories: [],
+            transactions: [
+                {
+                    id: 'TXN-1001',
+                    title: 'إيداع منحة القارئ والباحث المعتمدة',
+                    amountText: '+$250.00',
+                    isPositive: true,
+                    date: 'اليوم • تفعيل الحساب'
+                }
+            ]
+        };
+
+        let activeCheckoutBook = null;
+        let activeReaderBook = null;
+        let currentPageIndex = 0;
+        let pendingDeleteOwnedBookId = null;
+
+        // =====================================================================
+        // IndexedDB لحفظ ملفات PDF المرفوعة بنفسها بالضبط
+        // =====================================================================
+        function openPdfDatabase() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function savePdfBlobToDB(storyId, blob) {
+            uploadedPdfBlobsMap.set(storyId, blob);
+            try {
+                const db = await openPdfDatabase();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(blob, storyId);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (err) {
+                console.warn('Could not persist PDF in IndexedDB:', err);
+            }
+        }
+
+        async function getPdfBlobFromDB(storyId) {
+            if (uploadedPdfBlobsMap.has(storyId)) {
+                return uploadedPdfBlobsMap.get(storyId);
+            }
+            try {
+                const db = await openPdfDatabase();
+                const blob = await new Promise((resolve, reject) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(storyId);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+                if (blob) {
+                    uploadedPdfBlobsMap.set(storyId, blob);
+                }
+                return blob;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            rebuildCatalog();
+            renderGoldenTheories();
+            renderBooks('all');
+            updateWalletUI();
+            updateCatalogStats();
+        });
+
+        function rebuildCatalog() {
+            booksCatalog = [...(appState.customStories || []), ...defaultBooksCatalog];
+        }
+
+        // فتح وقفل شريط إضافة القصص العلوي بكلمة السر (moh)
+        function unlockStoryCreator(event) {
+            event.preventDefault();
+            const input = document.getElementById('story-secret-input');
+            const entered = (input.value || '').trim();
+
+            if (entered === STORY_ADMIN_PASS) {
+                document.getElementById('story-auth-box').classList.add('hidden');
+                document.getElementById('story-creator-panel').classList.remove('hidden');
+                input.value = '';
+                showToast('تم تفعيل لوحة إضافة القصص والنظريات بنجاح');
+            } else {
+                input.value = '';
+                input.focus();
+                showToast('كلمة السر غير صحيحة');
+            }
+        }
+
+        function lockStoryCreator() {
+            document.getElementById('story-creator-panel').classList.add('hidden');
+            document.getElementById('story-auth-box').classList.remove('hidden');
+        }
+
+        // حذف شراء نظرية القوة الروحانية والتيرونات فقط لإعادة شرائها من جديد
+        function resetSpiritualPurchaseOnly() {
+            const targetId = 'spiritual-tironat-golden';
+            if (!appState.ownedBookIds.includes(targetId)) {
+                showToast('نظرية القوة الروحانية والتيرونات غير مشتراة حالياً وجاهزة للشراء');
+                return;
+            }
+            appState.ownedBookIds = appState.ownedBookIds.filter(id => id !== targetId);
+            saveState();
+            updateWalletUI();
+            renderGoldenTheories();
+            showToast('تم حذف شراء نظرية القوة الروحانية والتيرونات — يمكنك الآن شراؤها من جديد');
+        }
+
+        // شحن رصيد البطاقة بالمبلغ الذي يحدده المدير بالدولار بعد إدخال كلمة السر
+        function addCustomBalanceAdmin(event) {
+            event.preventDefault();
+            const amountInput = document.getElementById('admin-custom-amount');
+            const amount = parseFloat(amountInput.value);
+
+            if (isNaN(amount) || amount <= 0) {
+                showToast('يرجى إدخال مبلغ صحيح أكبر من صفر');
+                return;
+            }
+
+            appState.balance = (appState.balance || 0) + amount;
+            appState.transactions.unshift({
+                id: 'TXN-' + Math.floor(1000 + Math.random() * 9000),
+                title: 'إيداع رصيد إداري مخصص ($)',
+                amountText: `+$${Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+                isPositive: true,
+                date: 'الآن'
+            });
+            showToast(`تمت إضافة $${Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} إلى رصيد البطاقة`);
+
+            amountInput.value = '';
+            saveState();
+            updateWalletUI();
+        }
+
+        // خصم مبلغ مخصص من رصيد البطاقة بالدولار بعد إدخال كلمة السر
+        function deductCustomBalanceAdmin() {
+            const amountInput = document.getElementById('admin-custom-amount');
+            const amount = parseFloat(amountInput.value);
+
+            if (isNaN(amount) || amount <= 0) {
+                showToast('يرجى إدخال مبلغ صحيح أكبر من صفر للخصم');
+                amountInput.focus();
+                return;
+            }
+
+            const currentBal = appState.balance || 0;
+            if (currentBal <= 0) {
+                showToast('رصيد البطاقة صفر حالياً، لا يوجد رصيد للخصم');
+                return;
+            }
+
+            const deductedAmount = Math.min(currentBal, amount);
+            appState.balance = Math.max(0, currentBal - deductedAmount);
+            appState.transactions.unshift({
+                id: 'TXN-' + Math.floor(1000 + Math.random() * 9000),
+                title: 'خصم رصيد إداري مخصص ($)',
+                amountText: `-$${Number(deductedAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+                isPositive: false,
+                date: 'الآن'
+            });
+            showToast(`تم خصم $${Number(deductedAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} من رصيد البطاقة`);
+
+            amountInput.value = '';
+            saveState();
+            updateWalletUI();
+        }
+
+        // التعامل مع اختيار ملف PDF للقصة
+        function handlePdfFileChange(event) {
+            const file = event.target.files && event.target.files[0];
+            const label = document.getElementById('selected-pdf-label');
+            if (!file) {
+                selectedPdfFile = null;
+                label.textContent = 'اختر ملف PDF';
+                return;
+            }
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showToast('يرجى اختيار ملف بصيغة PDF فقط');
+                event.target.value = '';
+                selectedPdfFile = null;
+                label.textContent = 'اختر ملف PDF';
+                return;
+            }
+            selectedPdfFile = file;
+            label.textContent = file.name;
+        }
+
+        // إضافة قصة أو نظرية جديدة مع عنوانها وسعرها وملف الـ PDF الأصلي
+        async function addNewStory(event) {
+            event.preventDefault();
+            const titleEl = document.getElementById('new-story-title');
+            const categoryEl = document.getElementById('new-story-category');
+            const priceEl = document.getElementById('new-story-price');
+            const bodyEl = document.getElementById('new-story-body');
+            const pdfInputEl = document.getElementById('new-story-pdf');
+
+            const title = titleEl.value.trim();
+            const selectedCategory = categoryEl ? categoryEl.value : 'stories';
+            const isGoldenCategory = selectedCategory === 'golden';
+            const price = parseFloat(priceEl.value);
+            const storyText = bodyEl.value.trim();
+
+            if (!title || isNaN(price) || price < 0 || !storyText) return;
+            if (!selectedPdfFile) {
+                showToast('يرجى إرفاق ملف PDF الخاص بالقصة');
+                return;
+            }
+
+            const btn = document.getElementById('add-story-submit-btn');
+            btn.disabled = true;
+
+            const storyId = 'story-' + Date.now();
+            const originalFileName = selectedPdfFile.name;
+
+            // حفظ نفس ملف الـ PDF الأصلي بالضبط في المتصفح
+            await savePdfBlobToDB(storyId, selectedPdfFile);
+
+            const paragraphs = storyText.split(/\n+/).filter(Boolean);
+            const formattedParagraphs = paragraphs.map(p => `<p class="leading-relaxed text-base">${escapeHtml(p)}</p>`).join('');
+
+            const newStoryBook = {
+                id: storyId,
+                hasUploadedPdf: true,
+                pdfFileName: originalFileName,
+                title: title,
+                subtitle: `ملف PDF أصلي مرفق: ${originalFileName}`,
+                author: 'العالم محمد عدنان طعاني',
+                category: selectedCategory,
+                isGolden: isGoldenCategory,
+                currency: 'USD',
+                categoryLabel: isGoldenCategory ? 'النظريات الذهبية' : 'القصص والأدب',
+                price: price,
+                pagesCount: 1,
+                year: '2026',
+                badge: isGoldenCategory ? 'نظرية ذهبية • PDF أصلي' : 'قصة مضافة • PDF أصلي',
+                coverGradient: isGoldenCategory ? 'from-amber-900 via-yellow-800 to-stone-950' : 'from-amber-900 via-rose-950 to-navy-950',
+                accentColor: 'text-gold-400',
+                icon: isGoldenCategory ? 'fa-crown' : 'fa-feather-pointed',
+                summary: storyText,
+                pages: [
+                    {
+                        title: title,
+                        visual: `<div class="my-4 p-6 rounded-2xl bg-gradient-to-br from-amber-900 to-navy-950 text-white text-center border border-gold-500/40">
+                                    <i class="fa-solid fa-file-pdf text-4xl text-gold-400 mb-2"></i>
+                                    <h4 class="text-xl font-serif font-bold text-gold-400">${escapeHtml(title)}</h4>
+                                    <p class="text-xs text-slate-200 mt-1">الملف المرفق: ${escapeHtml(originalFileName)}</p>
+                                 </div>`,
+                        content: formattedParagraphs
+                    }
+                ]
+            };
+
+            appState.customStories = [newStoryBook, ...(appState.customStories || [])];
+            saveState();
+            rebuildCatalog();
+            updateCatalogStats();
+            renderGoldenTheories();
+
+            const currentFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+            renderBooks(currentFilter);
+
+            titleEl.value = '';
+            priceEl.value = '';
+            bodyEl.value = '';
+            pdfInputEl.value = '';
+            selectedPdfFile = null;
+            document.getElementById('selected-pdf-label').textContent = 'اختر ملف PDF';
+            btn.disabled = false;
+
+            showToast(`تمت إضافة «${title}» مع ملف PDF الأصلي بنجاح`);
+            document.getElementById(isGoldenCategory ? 'golden-theories' : 'catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateCatalogStats() {
+            const totalBooks = booksCatalog.length;
+            const regularBooksCount = booksCatalog.filter(b => b.category !== 'golden' && !b.isGolden).length;
+            const totalPages = booksCatalog.reduce((sum, b) => sum + (b.pagesCount || b.pages.length), 0);
+
+            const heroBtnText = document.getElementById('hero-catalog-count');
+            if (heroBtnText) heroBtnText.textContent = `تصفح جميع الإصدارات (${totalBooks} إصدارات)`;
+
+            const filterAllBtn = document.getElementById('filter-btn-all');
+            if (filterAllBtn) filterAllBtn.textContent = `بقية الإصدارات (${regularBooksCount})`;
+
+            const statBooks = document.getElementById('stat-books-count');
+            if (statBooks) statBooks.textContent = totalBooks;
+
+            const statPages = document.getElementById('stat-pages-count');
+            if (statPages) statPages.textContent = totalPages;
+        }
+
+        // حفظ واسترجاع الحالة من localStorage لتجربة مستمرة وواقعية (مع الحفاظ على القصص السابقة)
+        function saveState() {
+            try {
+                localStorage.setItem('mat_library_state_v2', JSON.stringify(appState));
+                localStorage.setItem('mat_library_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Storage unavailable', e);
+            }
+        }
+
+        function loadSavedState() {
+            try {
+                const savedV2 = localStorage.getItem('mat_library_state_v2');
+                const savedV1 = localStorage.getItem('mat_library_state_v1');
+                const raw = savedV2 || savedV1;
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        customStories: Array.isArray(parsed.customStories) ? parsed.customStories : []
+                    };
+                }
+            } catch (e) {
+                console.warn('Error loading state', e);
+            }
+        }
+
+        // عرض النظريات الذهبية في القسم الذهبي الفخم المستقل
+        function renderGoldenTheories() {
+            const goldenGrid = document.getElementById('golden-books-grid');
+            if (!goldenGrid) return;
+            goldenGrid.innerHTML = '';
+
+            const goldenItems = booksCatalog.filter(b => b.category === 'golden' || b.isGolden);
+
+            goldenItems.forEach(book => {
+                const isOwned = appState.ownedBookIds.includes(book.id);
+                const card = document.createElement('article');
+                card.className = 'golden-card-luxury rounded-3xl border-2 border-gold-400/50 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden';
+
+                card.innerHTML = `
+                    <div class="absolute -top-12 -left-12 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/15 border border-gold-400/40 text-gold-300 text-xs font-extrabold">
+                                <i class="fa-solid fa-crown text-gold-400"></i>
+                                <span>${book.badge}</span>
+                            </span>
+                            ${isOwned ? `
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
+                                    <i class="fa-solid fa-circle-check"></i> مُقتناة في مكتبتك
+                                </span>
+                            ` : `
+                                <span class="text-xs font-mono text-amber-200/70">إصدار حصري • ${book.year}</span>
+                            `}
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+                            <!-- غلاف الكتاب الذهبي الفخم -->
+                            <div onclick="${isOwned ? `openReader('${book.id}')` : `openCheckout('${book.id}')`}" class="cursor-pointer shrink-0 w-40 h-56 rounded-r-xl rounded-l-md bg-gradient-to-br from-[#3b2908] via-[#1c1304] to-black border-2 border-gold-400/70 p-4 flex flex-col justify-between shadow-[0_15px_35px_rgba(212,155,39,0.3)] hover:scale-105 transition-transform select-none relative">
+                                <div class="flex justify-between items-center text-[10px] text-gold-300 font-bold">
+                                    <span>GOLD EDITION</span>
+                                    <i class="fa-solid fa-crown text-gold-400"></i>
+                                </div>
+                                <div class="my-auto text-center">
+                                    <h3 class="font-serif font-extrabold text-base leading-snug text-amber-200">${book.title}</h3>
+                                    <div class="w-10 h-[1.5px] bg-gold-400 mx-auto my-2"></div>
+                                    <p class="text-[10px] text-amber-100/80 line-clamp-2">${book.subtitle}</p>
+                                </div>
+                                <div class="text-[10px] text-center text-gold-300 font-bold border-t border-gold-500/30 pt-1.5">
+                                    ${book.author}
+                                </div>
+                            </div>
+
+                            <!-- تفاصيل النظرية الذهبية -->
+                            <div class="flex-1 text-center sm:text-right space-y-3">
+                                <h3 class="text-2xl font-black font-serif text-amber-200">${book.title}</h3>
+                                <p class="text-xs sm:text-sm font-bold text-gold-400">${book.subtitle}</p>
+                                <p class="text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                                    ${book.summary}
+                                </p>
+                                <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1 text-[11px] text-amber-200/90">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-gold-500/25"><i class="fa-solid fa-file-lines text-gold-400 ml-1"></i> ${book.pagesCount} صفحات كاملة</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-gold-500/25"><i class="fa-solid fa-file-pdf text-gold-400 ml-1"></i> نسخة PDF أصلية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شريط السعر الذهبي والشراء -->
+                    <div class="relative z-10 mt-7 pt-5 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-[11px] text-amber-300/75 font-semibold">قيمة الاقتناء الحصرية</div>
+                            <div class="text-2xl font-black font-mono text-gold-300 mt-0.5">${formatBookPrice(book)}</div>
+                        </div>
+
+                        ${isOwned ? `
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="downloadBookPdfById('${book.id}')" class="px-4 py-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-gold-400/50 text-gold-200 text-xs font-bold transition-all flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span>تحميل PDF</span>
+                                </button>
+                                <button onclick="openReader('${book.id}')" class="px-5 py-3 rounded-xl golden-btn text-navy-950 text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-book-open-reader"></i>
+                                    <span>قراءة النظرية</span>
+                                </button>
+                            </div>
+                        ` : `
+                            <button onclick="openCheckout('${book.id}')" class="px-6 py-3.5 rounded-xl golden-btn text-navy-950 text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-crown"></i>
+                                <span>اقتناء النظرية الذهبية</span>
+                            </button>
+                        `}
+                    </div>
+                `;
+
+                goldenGrid.appendChild(card);
+            });
+        }
+
+        // عرض بقية الكتب والقصص في الشبكة العامة (دون تكرار النظريات الذهبية المعروضة في جناحها الخاص)
+        function renderBooks(filterCategory) {
+            const grid = document.getElementById('books-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterCategory === 'all'
+                ? booksCatalog.filter(b => b.category !== 'golden' && !b.isGolden)
+                : booksCatalog.filter(b => b.category === filterCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200">
+                        <i class="fa-solid fa-feather-pointed text-3xl text-slate-300 mb-3"></i>
+                        <p class="text-sm font-bold text-slate-600">لا توجد قصص مضافة في هذا القسم بعد.</p>
+                        <p class="text-xs text-slate-400 mt-1">أدخل كلمة السر في أعلى الصفحة لإضافة قصة جديدة وملف PDF الخاص بها.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(book => {
+                const isOwned = appState.ownedBookIds.includes(book.id);
+
+                const card = document.createElement('article');
+                card.className = 'book-card bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="p-6 bg-slate-100/80 border-b border-slate-200/70 flex justify-center items-center relative">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/90 text-navy-900 shadow-xs border border-slate-200">
+                                ${book.categoryLabel}
+                            </span>
+                            ${isOwned ? `
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shadow-xs flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check"></i> مُقتنى
+                                </span>
+                            ` : ''}
+
+                            <div onclick="${isOwned ? `openReader('${book.id}')` : `openCheckout('${book.id}')`}" class="cursor-pointer book-cover w-44 h-60 rounded-r-xl rounded-l-md bg-gradient-to-br ${book.coverGradient} text-white p-4 flex flex-col justify-between relative overflow-hidden select-none">
+                                <div class="book-spine absolute inset-y-0 right-0 w-3.5"></div>
+                                <div class="border border-white/15 rounded-lg p-3 h-full flex flex-col justify-between relative z-10 mr-1.5">
+                                    <div class="flex justify-between items-center text-[10px] ${book.accentColor} font-bold">
+                                        <span>${book.year}</span>
+                                        <i class="fa-solid ${book.icon}"></i>
+                                    </div>
+                                    <div class="my-auto text-center">
+                                        <h3 class="font-serif font-bold text-base leading-snug text-white">${book.title}</h3>
+                                        <div class="w-8 h-[1px] bg-gold-400/60 mx-auto my-2"></div>
+                                        <p class="text-[10px] text-slate-300 line-clamp-2 leading-relaxed">${book.subtitle}</p>
+                                    </div>
+                                    <div class="text-[9px] text-center text-slate-300 font-semibold border-t border-white/10 pt-1.5">
+                                        ${book.author}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-[11px] text-gold-600 font-bold mb-1.5">
+                                <i class="fa-solid fa-bookmark"></i>
+                                <span>${book.badge}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy-900 mb-1">${book.title}</h3>
+                            <p class="text-xs font-semibold text-slate-500 mb-3">${book.subtitle}</p>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                                ${book.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[10px] text-slate-400 font-semibold">${book.hasUploadedPdf ? 'ملف PDF أصلي' : `${book.pagesCount} صفحات • PDF`}</div>
+                            ${isOwned
+                                ? `<div class="text-xs font-bold text-emerald-700 mt-0.5">متاح للقراءة وتنزيل PDF</div>`
+                                : `<div class="text-lg font-extrabold text-navy-900 font-mono">${formatBookPrice(book)}</div>`
+                            }
+                        </div>
+
+                        ${isOwned ? `
+                            <div class="flex items-center gap-2">
+                                <button onclick="downloadBookPdfById('${book.id}')" class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5" title="تحميل ملف PDF">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span>PDF</span>
+                                </button>
+                                <button onclick="openReader('${book.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-book-open-reader"></i>
+                                    <span>قراءة</span>
+                                </button>
+                            </div>
+                        ` : `
+                            <button onclick="openCheckout('${book.id}')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2">
+                                <i class="fa-solid fa-credit-card text-gold-400"></i>
+                                <span>شراء بالبطاقة</span>
+                            </button>
+                        `}
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // تصفية الكتب حسب الفئة
+        function filterBooks(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all';
+                }
+            });
+            renderBooks(category);
+        }
+
+        // تحديث واجهة المحفظة والأرصدة
+        function updateWalletUI() {
+            const formattedUsd = `$${Number(appState.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('header-balance').textContent = formattedUsd;
+            document.getElementById('hero-card-balance').textContent = formattedUsd;
+            document.getElementById('modal-wallet-balance').textContent = formattedUsd;
+
+            const ownedCount = appState.ownedBookIds.length;
+            document.getElementById('owned-badge').textContent = ownedCount;
+            document.getElementById('mobile-owned-badge').textContent = ownedCount;
+
+            const txList = document.getElementById('transactions-list');
+            txList.innerHTML = appState.transactions.map(tx => {
+                const displayAmt = tx.amountText
+                    ? tx.amountText
+                    : `${tx.amount >= 0 ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)}`;
+                const isPos = typeof tx.isPositive === 'boolean' ? tx.isPositive : (tx.amount >= 0);
+                return `
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-200/70 last:border-0">
+                        <div>
+                            <div class="font-bold text-slate-800">${tx.title}</div>
+                            <div class="text-[10px] text-slate-400">${tx.date} • ${tx.id}</div>
+                        </div>
+                        <span class="font-mono font-bold ${isPos ? 'text-emerald-600' : 'text-slate-700'}" dir="ltr">
+                            ${displayAmt}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            const ownedList = document.getElementById('owned-books-list');
+            if (ownedCount === 0) {
+                ownedList.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-700">مكتبتك فارغة حالياً</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                            استخدم رصيد بطاقتك البحثية ($${Number(appState.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) لاقتناء أي كتاب أو نظرية وتنزيل ملف PDF الخاص بها فوراً.
+                        </p>
+                    </div>
+                `;
+            } else {
+                ownedList.innerHTML = appState.ownedBookIds.map(id => {
+                    const b = booksCatalog.find(item => item.id === id);
+                    if (!b) return '';
+                    return `
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-12 rounded-lg bg-gradient-to-br ${b.coverGradient} text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid ${b.icon} text-sm"></i>
+                                </div>
+                                <div class="truncate">
+                                    <h4 class="text-xs font-bold text-navy-900 truncate">${b.title}</h4>
+                                    <p class="text-[10px] text-slate-500 mt-0.5">${b.pdfFileName}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="downloadBookPdfById('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold" title="تنزيل PDF">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </button>
+                                <button onclick="closeLibraryDrawer(); openReader('${b.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                    قراءة
+                                </button>
+                                <button onclick="askRemoveFromOwned('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition-colors" title="حذف من مكتبتي">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // طلب تأكيد حذف كتاب من قائمة المكتبة المقتناة
+        function askRemoveFromOwned(bookId) {
+            const book = booksCatalog.find(item => item.id === bookId);
+            if (!book) return;
+            pendingDeleteOwnedBookId = bookId;
+            document.getElementById('confirm-delete-title').textContent = `«${book.title}»`;
+            document.getElementById('confirm-delete-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmDeleteModal() {
+            pendingDeleteOwnedBookId = null;
+            document.getElementById('confirm-delete-modal').classList.add('hidden');
+        }
+
+        function confirmRemoveFromOwned() {
+            if (!pendingDeleteOwnedBookId) return;
+            const book = booksCatalog.find(item => item.id === pendingDeleteOwnedBookId);
+            appState.ownedBookIds = appState.ownedBookIds.filter(id => id !== pendingDeleteOwnedBookId);
+            saveState();
+            updateWalletUI();
+            renderGoldenTheories();
+            const currentFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+            renderBooks(currentFilter);
+            closeConfirmDeleteModal();
+            showToast(book ? `تم حذف «${book.title}» من مكتبتك` : 'تم الحذف من مكتبتك');
+        }
+
+        // التحكم في نافذة المحفظة
+        function openWalletModal() {
+            updateWalletUI();
+            document.getElementById('wallet-modal').classList.remove('hidden');
+        }
+        function closeWalletModal() {
+            document.getElementById('wallet-modal').classList.add('hidden');
+        }
+
+        function copyCardDetails() {
+            const tempInput = document.createElement('input');
+            tempInput.value = appState.cardNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ رقم البطاقة البحثية إلى الحافظة');
+        }
+
+        function topUpWallet() {
+            appState.balance += 100.00;
+            appState.transactions.unshift({
+                id: 'TXN-' + Math.floor(1000 + Math.random() * 9000),
+                title: 'إضافة منحة دعم بحثي إضافية',
+                amountText: '+$100.00',
+                isPositive: true,
+                date: 'الآن'
+            });
+            saveState();
+            updateWalletUI();
+            showToast('تمت إضافة $100.00 إلى رصيد بطاقتك البحثية');
+        }
+
+        // التحكم في نافذة الدفع (Checkout)
+        function openCheckout(bookId) {
+            const book = booksCatalog.find(b => b.id === bookId);
+            if (!book) return;
+
+            activeCheckoutBook = book;
+            document.getElementById('checkout-book-title').textContent = book.title;
+            document.getElementById('checkout-book-pages').textContent = book.hasUploadedPdf
+                ? `ملف PDF الأصلي: ${book.pdfFileName}`
+                : `${book.pagesCount} صفحات • ملف PDF فوري`;
+            document.getElementById('checkout-book-price').textContent = formatBookPrice(book);
+            document.getElementById('checkout-available-bal').textContent = `$${Number(appState.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('checkout-error').classList.add('hidden');
+
+            document.getElementById('input-card-name').value = '';
+            document.getElementById('input-card-number').value = '';
+            document.getElementById('input-card-expiry').value = '';
+            document.getElementById('input-card-cvv').value = '';
+
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            activeCheckoutBook = null;
+        }
+
+        function autofillCard() {
+            document.getElementById('input-card-name').value = 'باحث معتمد';
+            document.getElementById('input-card-number').value = appState.cardNumber;
+            document.getElementById('input-card-expiry').value = appState.cardExpiry;
+            document.getElementById('input-card-cvv').value = appState.cardCvv;
+            document.getElementById('checkout-error').classList.add('hidden');
+        }
+
+        // تنزيل Blob مباشر بنفس الملف الأصلي بالضبط
+        function triggerDirectBlobDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName || 'story.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+        }
+
+        // تنزيل ملف PDF: إذا كانت قصة مرفوعة ينزل نفس ملف الـ PDF الأصلي بالضبط
+        async function generateAndDownloadPdf(book) {
+            if (!book) return;
+
+            if (book.hasUploadedPdf) {
+                const uploadedBlob = await getPdfBlobFromDB(book.id);
+                if (uploadedBlob) {
+                    triggerDirectBlobDownload(uploadedBlob, book.pdfFileName);
+                    return;
+                }
+            }
+
+            if (typeof html2pdf === 'undefined') return;
+
+            const template = document.getElementById('pdf-export-template');
+            const pagesHtml = book.pages.map((p, idx) => `
+                <div style="margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0;">
+                    <h2 style="font-size: 16px; color: #0f172a; margin-bottom: 8px;">${idx + 1}. ${p.title}</h2>
+                    <div style="font-size: 13px; line-height: 1.8; color: #1e293b;">${p.content}</div>
+                </div>
+            `).join('');
+
+            template.innerHTML = `
+                <div style="border-bottom: 3px solid #c59b27; padding-bottom: 14px; margin-bottom: 18px;">
+                    <h1 style="font-size: 22px; color: #0f172a; margin: 0 0 6px 0;">${book.title}</h1>
+                    <div style="font-size: 13px; color: #475569;">${book.subtitle} — ${book.author} (${book.year})</div>
+                </div>
+                <div style="background: #f8fafc; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 13px; color: #334155;">
+                    <strong>ملخص الإصدار:</strong> ${book.summary}
+                </div>
+                ${pagesHtml}
+            `;
+
+            const opt = {
+                margin: 12,
+                filename: book.pdfFileName || `${book.id}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            await html2pdf().set(opt).from(template).save();
+        }
+
+        async function downloadBookPdfById(bookId) {
+            const book = booksCatalog.find(b => b.id === bookId);
+            if (!book) return;
+            showToast(`جاري تنزيل ملف ${book.pdfFileName}...`);
+            await generateAndDownloadPdf(book);
+        }
+
+        async function downloadActiveBookPdf() {
+            if (!activeReaderBook) return;
+            showToast(`جاري تنزيل ملف ${activeReaderBook.pdfFileName}...`);
+            await generateAndDownloadPdf(activeReaderBook);
+        }
+
+        // تشغيل المشهد الاحتفالي الذهبي الفخم عند شراء النظرية الذهبية ثم فتح الكتاب للقراءة
+        function playRoyalHonorSequence(book) {
+            const overlay = document.getElementById('royal-honor-overlay');
+            const animBook = document.getElementById('royal-animated-book');
+            const animTitle = document.getElementById('royal-anim-book-title');
+
+            if (!overlay || !animBook) {
+                openReader(book.id);
+                return;
+            }
+
+            if (animTitle) animTitle.textContent = book.title;
+            overlay.classList.remove('hidden');
+
+            // إعادة تشغيل الأنيميشن من البداية
+            animBook.classList.remove('royal-book-reveal');
+            void animBook.offsetWidth;
+            animBook.classList.add('royal-book-reveal');
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                openReader(book.id);
+            }, 2850);
+        }
+
+        // معالجة عملية الدفع
+        function processPayment(event) {
+            event.preventDefault();
+            if (!activeCheckoutBook) return;
+
+            const errorBox = document.getElementById('checkout-error');
+            const cardNumInput = document.getElementById('input-card-number').value.replace(/\s+/g, '');
+
+            if (cardNumInput.length < 16) {
+                errorBox.textContent = 'يرجى إدخال رقم بطاقة صحيح مكون من 16 رقماً أو استخدام زر التعبئة التلقائية.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const isDinarBook = activeCheckoutBook.currency === 'JOD';
+            const isGoldenPurchase = activeCheckoutBook.category === 'golden' || activeCheckoutBook.isGolden;
+
+            if ((appState.balance || 0) < activeCheckoutBook.price) {
+                errorBox.textContent = `رصيد البطاقة ($${Number(appState.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) غير كافٍ لشراء هذا الإصدار (${formatBookPrice(activeCheckoutBook)}). اشحن الرصيد أولاً عبر كلمة السر في الأعلى.`;
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('pay-submit-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري إتمام الشراء...</span>`;
+
+            setTimeout(async () => {
+                const purchasedBook = activeCheckoutBook;
+
+                appState.balance = Math.max(0, (appState.balance || 0) - purchasedBook.price);
+                if (!appState.ownedBookIds.includes(purchasedBook.id)) {
+                    appState.ownedBookIds.push(purchasedBook.id);
+                }
+                appState.transactions.unshift({
+                    id: 'TXN-' + Math.floor(1000 + Math.random() * 9000),
+                    title: `شراء: ${purchasedBook.title}`,
+                    amountText: `-${formatBookPrice(purchasedBook)}`,
+                    isPositive: false,
+                    date: 'الآن'
+                });
+
+                saveState();
+                updateWalletUI();
+                renderGoldenTheories();
+                const currentFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+                renderBooks(currentFilter);
+
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                closeCheckoutModal();
+
+                if (isGoldenPurchase) {
+                    // للنظرية الذهبية: لا ينزل ملف PDF تلقائياً، بل يعرض احتفالية التكبير والدوران الفخمة ثم يفتح الكتاب للقراءة
+                    playRoyalHonorSequence(purchasedBook);
+                } else {
+                    // عدم تنزيل ملف PDF تلقائياً عند شراء أي قصة أو كتاب، وفتح القارئ مباشرة
+                    showToast(`تم اقتناء «${purchasedBook.title}» بنجاح!`);
+                    setTimeout(() => openReader(purchasedBook.id), 350);
+                }
+            }, 500);
+        }
+
+        // التحكم في قارئ الكتب التفاعلي (يعرض ملف PDF المرفوع نفسه أو صفحات الكتاب)
+        async function openReader(bookId) {
+            const book = booksCatalog.find(b => b.id === bookId);
+            if (!book) return;
+
+            activeReaderBook = book;
+            currentPageIndex = 0;
+
+            document.getElementById('reader-book-title').textContent = book.title;
+            document.getElementById('reader-book-subtitle').textContent = `${book.author} • ${book.categoryLabel}`;
+            document.getElementById('reader-header-series').textContent = book.title;
+            document.getElementById('reader-header-tag').textContent = book.badge;
+            document.getElementById('reader-total-pages').textContent = book.pages.length;
+
+            await renderReaderPage();
+            document.getElementById('reader-modal').classList.remove('hidden');
+        }
+
+        function closeReaderModal() {
+            document.getElementById('reader-modal').classList.add('hidden');
+            activeReaderBook = null;
+        }
+
+        function changePage(delta) {
+            if (!activeReaderBook) return;
+            const nextIndex = currentPageIndex + delta;
+            if (nextIndex >= 0 && nextIndex < activeReaderBook.pages.length) {
+                currentPageIndex = nextIndex;
+                renderReaderPage();
+            }
+        }
+
+        async function renderReaderPage() {
+            if (!activeReaderBook) return;
+            const page = activeReaderBook.pages[currentPageIndex];
+            const total = activeReaderBook.pages.length;
+
+            document.getElementById('reader-current-page').textContent = currentPageIndex + 1;
+            document.getElementById('reader-footer-page-num').textContent = `- ${currentPageIndex + 1} -`;
+
+            const contentDiv = document.getElementById('reader-page-content');
+
+            if (activeReaderBook.hasUploadedPdf) {
+                const uploadedBlob = await getPdfBlobFromDB(activeReaderBook.id);
+                if (uploadedBlob) {
+                    const pdfUrl = URL.createObjectURL(uploadedBlob);
+                    contentDiv.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                            <h2 class="text-xl font-extrabold text-navy-900 font-serif">${escapeHtml(activeReaderBook.title)}</h2>
+                            <button onclick="downloadActiveBookPdf()" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-gold-400"></i>
+                                <span>تنزيل ${escapeHtml(activeReaderBook.pdfFileName)}</span>
+                            </button>
+                        </div>
+                        <div class="text-stone-700 text-sm">${page.content}</div>
+                        <div class="w-full h-[55vh] rounded-xl overflow-hidden border border-stone-300 bg-stone-100">
+                            <iframe src="${pdfUrl}" class="w-full h-full" title="معاينة ملف PDF"></iframe>
+                        </div>
+                    `;
+                } else {
+                    contentDiv.innerHTML = `
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 font-serif border-b border-stone-200 pb-3">${page.title}</h2>
+                        ${page.visual ? page.visual : ''}
+                        <div class="text-stone-800 space-y-4">${page.content}</div>
+                    `;
+                }
+            } else {
+                contentDiv.innerHTML = `
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 font-serif border-b border-stone-200 pb-3">
+                        ${page.title}
+                    </h2>
+                    ${page.visual ? page.visual : ''}
+                    <div class="text-stone-800 space-y-4">
+                        ${page.content}
+                    </div>
+                `;
+            }
+
+            document.getElementById('prev-page-btn').disabled = currentPageIndex === 0;
+            document.getElementById('next-page-btn').disabled = currentPageIndex === total - 1;
+            const progressPercent = ((currentPageIndex + 1) / total) * 100;
+            document.getElementById('reader-progress-bar').style.width = `${progressPercent}%`;
+        }
+
+        // التحكم في قائمة المكتبة الجانبية
+        function openLibraryDrawer() {
+            updateWalletUI();
+            document.getElementById('library-drawer').classList.remove('hidden');
+        }
+        function closeLibraryDrawer() {
+            document.getElementById('library-drawer').classList.add('hidden');
+        }
+
+        // عرض الإشعارات
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3200);
+        }
+
+        // اختصارات لوحة المفاتيح داخل القارئ
+        document.addEventListener('keydown', (e) => {
+            if (!activeReaderBook) return;
+            if (e.key === 'ArrowLeft') changePage(1);
+            if (e.key === 'ArrowRight') changePage(-1);
+            if (e.key === 'Escape') closeReaderModal();
+        });
+    </script>
+</body>
+</html>
